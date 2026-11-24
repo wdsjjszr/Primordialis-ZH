@@ -1,0 +1,590 @@
+language	en
+name	english
+storage_display	storage: %.2f
+cost_display	cost: %.0f/%.0f biomass
+cost_display_sandbox	cost: %.0f biomass
+genome_size_display	genome size: %.0f/%.0f Mbp
+genome_size_display_sandbox	genome size: %.0f Mbp
+warning_display	warning
+warning_display_fmt	warning %d/%d
+warning_cost	warning: maximum cost exceeded, changes will not be applied
+warning_disconnected	warning: disconnected cells will not be applied
+warning_not_available	warning: body plan uses cell types you do not have, changes will not be applied
+biomass_cost	cost: %.2f biomass
+biomass_cost_upgrade	cost: %.2f -> %.2f biomass
+biomass_storage	storage: %.2f biomass
+genome_size	genome size: %.0f Mbp
+genome_size_with_total	genome size: %.0f Mbp (%.0f Mbp free)
+inspector_body_living_name	alive
+inspector_body_dead_name	dead
+inspector_body_cost_name	cell cost:
+inspector_body_cost_value	/%.2f biomass
+inspector_body_cost_fb_name	cell cost:
+inspector_body_cost_fb_value	/%.2e biomass
+inspector_storage_fb_name	stored biomass:
+inspector_storage_fb_value	/%.2e biomass
+inspector_type_name	cell type:
+inspector_type_value	%.32s
+inspector_cell_cost_name	cost:
+inspector_cell_cost_value	 biomass
+inspector_storage_name	stored biomass:
+inspector_storage_value	/%.2f biomass
+inspector_voltage_name	voltage:
+inspector_voltage_value	 V
+inspector_temperature_name	temperature:
+inspector_temperature_value	 temperature
+inspector_poison_name	poison:
+inspector_poison_value	 poison
+inspector_speed_name	speed:
+inspector_speed_value	 speeds
+inspector_body_properties	Body Properties
+inspector_cell_properties	Cell Properties
+INSP_NONE	Overview
+INSP_COST	Cost
+INSP_HEALTH	% Stored Biomass
+INSP_VOLTAGE	Voltage
+INSP_TEMPERATURE	Temperature
+INSP_POISON	Poison
+INSP_SPEED	Speed
+you_died	You Died
+you_won	Ascended!
+game_over_edit	press [%s] to view or save your final body plan
+save_gif	Save Gif
+mutation_select	press [%s] to select a mutation
+mutation_imbue	place a cell type to imbue
+cell_select	press [%s] to pick up
+cell_select_exceeds	exceeds max genome size, drop to make space
+cell_combo	place a cell type to combine
+cell_drop	drop
+tool_select	select tool
+tool_draw	draw tool
+tool_fill	fill tool
+tool_symmetry	toggle symmetry
+tool_icons	toggle cell icons
+tool_save	save body plan
+tool_reload	reload body plans
+tool_explore	go to save folder
+tool_upload	upload to workshop
+symmetry_mirror	bilateral symmetry
+symmetry_C2	2-fold rotational symmetry
+symmetry_C3	3-fold rotational symmetry
+workshop_thumbnail	Set workshop thumbnail
+new_workshop_item	new workshop item
+stool_pause	play/pause
+stool_move	move creatures
+stool_possess	possess creature
+stool_team	select teams
+stool_respawn	respawn
+stool_spawn	spawn creature
+stool_delete	delete creature
+stool_explode	explode
+stool_mutate	mutate
+stool_combo	combo
+stool_terraform	terraform
+prompt_possess	Selecting a creature to possess
+prompt_team	Selecting teams
+prompt_spawn	Spawning creature (hold %s for multiple)
+prompt_delete	Deleting creature (hold %s for multiple)
+prompt_mutate	Mutate (right click to remove)
+prompt_imbue	Select cell for %s
+prompt_map_export	Exporting map region, left/right click to add/remove hexes, O to set the origin, F7 to save
+team_red	red
+team_blue	blue
+team_green	green
+team_yellow	yellow
+team_none	none
+terraform_coarse	coarse digging
+terraform_flow	flow
+terraform_biome	biome
+terraform_medium	medium
+terraform_grid	show map grid
+medium_AIR	air
+medium_SLIME	slime
+medium_COLDWATER	chilly
+tab_stash	stash
+tab_saved	saved
+tab_history	history
+tab_species	species
+tab_workshop	workshop
+tab_help	shortcuts
+workshop_help	Body plans you've subscribed to on the steam workshop will show up here
+help_misc	Global:
+help_undo_l	Undo
+help_undo_r	Ctrl + Z
+help_redo_l	Redo
+help_redo_r	Ctrl + Y | Ctrl + Shift + Z
+help_save_l	Save body plan
+help_save_r	Ctrl + S
+help_search_l	Filter cell types
+help_search_r	Ctrl + F
+help_search_forward_l	Next filter match
+help_search_forward_r	Enter
+help_search_reverse_l	Previous filter match
+help_search_reverse_r	Shift + Enter
+help_pick_l	Pick cell type/color
+help_pick_r	Alt + Left Click
+help_hotkey_l	Cell type hotkeys (hover to set)
+help_hotkey_r	0-9
+help_pan_l	Pan
+help_pan_r	Middle Click + drag
+help_zoom_l	Zoom
+help_zoom_r	Scroll wheel
+help_tool_select	Select Tool:
+help_add_l	Add to selection
+help_add_r	hold Shift
+help_mirror_l	Mirror
+help_mirror_r	double click selection
+help_duplicate_l	Duplicate
+help_duplicate_r	hold Ctrl + drag
+help_delete_l	Delete
+help_delete_r	X | Backspace | Delete
+help_cut_l	Cut
+help_cut_r	Ctrl + X
+help_copy_l	Copy
+help_copy_r	Ctrl + C
+help_paste_l	Paste
+help_paste_r	Ctrl + V
+help_stash_l	Stash selection
+help_stash_r	drag to right panel
+help_tool_draw	Draw Tool:
+help_line_l	Draw line
+help_line_r	hold Ctrl
+help_size_l	Adjust brush size
+help_size_r	Shift + Scroll wheel
+help_tool_fill	Fill Tool:
+help_fill_all_l	Fill non-connected
+help_fill_all_r	hold Ctrl
+help_panel	Right Panel:
+help_tab_l	Switch tab
+help_tab_r	Ctrl + Scroll wheel
+help_mode_color	Color Mode:
+help_pin_l	Pin Color Swatch
+help_pin_r	right click
+context_rename	rename
+context_copy	copy to saved
+context_duplicate	duplicate
+context_folder	new folder
+context_delete	delete
+map_prompt	press [%s] to toggle map view
+gamepad_cursor_prompt	press right stick to toggle cursor mode
+tutorial_edit_prompt	press [%s] to modify your body plan
+tutorial_intro	This is the body plan editor, which you can use to modify your body plan. Click on ui elements for information about them
+tutorial_exit	click here to turn off tutorial text (it can be re-enabled in the settings)
+tutorial_cell_types	These are the cell types you can use in your body plan. You can drag them around to rearrange them to your liking, and click one to select it. You can use the draw or fill tools to add the selected cell to your body plan. You can find new cell type as you explore the world
+tutorial_consumables	This is a usable creature. You can right click to activate it
+tutorial_tool_select	This is the selection tool. You can click and drag in the body plan viewport to select a group of cells. Once you have cells selected, you click and drag the center of the selected region to move, click and drag the edges to rotate, and double click to mirror. You can also copy cut and paste with ctrl-c, ctrl-x, and ctrl-v respectively
+tutorial_tool_draw	This is the draw tool. You can left click and hold inside the body plan viewport to add the currently selected cell type to your body plan, and right click to delete cells. You can hold alt and left-click to sample a cell type from your body plan, and hold control and click to draw straight lines
+tutorial_tool_fill	This is the fill tool. It is like the draw tool but works on groups of cells. You can hold control when you click to affect all cells of a certain type, and not just ones that are connected
+tutorial_tool_symmetry	This toggles symmetry mode. It will make everything you do also happen mirrored across the mirror line. You can drag the little dot on the symmetry line to change the point of symmetry. There are three basic symmetries: mirror, 2-fold rotation, and 3-fold rotation. These can be combined to get all other possible hex-grid symmetries around a point
+tutorial_tool_icons	This toggles whether cell icons are shown in your body plan
+tutorial_tool_save	This saves your current body plan to your list of saved body plans
+tutorial_tool_reload	This will reload your saved body plans, which is useful if you manually change your saved body plan files
+tutorial_tool_explore	This will open the save location for your saved body plans in your computer's file manager
+tutorial_tool_upload	Use this to upload body plans to the steam workshop
+tutorial_save_panel	This is the save panel. You can drag groups of selected cells here to stash them for later. Stashed cells are only saved for the current run. To saved body plans between runs, you can save your body plan by clicking the save button at the bottom of the save panel, or by pressing ctrl-s. The history tab allows you to see the undo history for your body plan. You can click the undo states there or press ctrl-z/shift-ctrl-z to undo and redo respectively
+tutorial_viewport	This is your body plan viewport. You can view your current body plan here and use the various tools to modify it
+tutorial_rotate	These arrow buttons can be used to change the orientation of your body plan. Up will be treated as the forward direction for your body plan
+tutorial_color	This is coloring mode, it can be used to decorate your creature with custom colors. This has no effect on gameplay
+tutorial_mode	This button switches between cell mode and coloring mode
+tutorial_drop	Drag cell types to the top right corner to drop them
+tutorial_cost	The biomass cost determines how much stored biomass a cell needs to absorb after growing to be functional. The total biomass cost of all your cells is shown in the green portion of your healthbar. When your healthbar goes below half of your maximum biomass cost you will die. You have a maximum total cost you can use, which increases as you level up
+tutorial_genome_size	This shows your genome size in Millions of base pairs (Mbp). Your maximum genome size determines how many different cell types you can have. More powerful cells will require a higher genome size. You can drop unused cell types by dragging them to the top right corner to make space for new cell types. Your maximum genome size limit will increase as you level up
+tutorial_storage	These show the biomass stats for your body plan. Biomass storage is effectively your health, and the total stored biomass from all cells is shown in the white portion of your healthbar. It will be reduced when a cell takes damage, and the cell will be destroyed when it reaches 0. Every cell has it's own stored biomass, but stored biomass will flow between connected cells
+menu_confirm_changes	Keep changes? Reverting in %.0f...
+menu_confirm_new_run	Start a new run? Your current run will be lost
+menu_warn_old_save	Warning: Save is from an older version, there may be weirdness
+menu_yes	Yes
+menu_no	No
+menu_continue	Continue
+menu_new_game	New Game
+menu_sandbox	Sandbox
+menu_controls	Controls
+menu_audio_video	Audio/Video
+menu_game	Game
+menu_credits	Credits
+menu_main_menu	Main Menu
+menu_save_quit	Save & Quit
+menu_quit	Quit
+menu_game_volume	Game Volume
+menu_music_volume	Music Volume
+menu_show_fps_on	Show fps: on
+menu_show_fps_off	Show fps: off
+menu_cap_framerate_on	Cap framerate: on
+menu_cap_framerate_off	Cap framerate: off
+menu_max_framerate	Max framerate
+menu_thread_count	Thread count
+menu_thread_count_auto	auto
+menu_fullscreen_on	Fullscreen: borderless
+menu_fullscreen_off	Fullscreen: off
+menu_window_size	Window Size:
+menu_presets	presets
+menu_resolution	Resolution:
+menu_replay_recorder_on	Replay recorder (F11): on
+menu_replay_recorder_off	Replay recorder (F11): off
+menu_replay_frames	Replay frames (30fps): %d
+menu_background_effects_on	Background effects: on
+menu_background_effects_off	Background effects: off
+menu_reflections_on	Reflections: on
+menu_reflections_off	Reflections: off
+menu_distortions_on	Distortions: on
+menu_distortions_off	Distortions: off
+menu_limit_particles_on	Limit particles: on
+menu_limit_particles_off	Limit particles: off
+menu_max_particles	Cosmetic particle limit: %d
+menu_game_controls	Game Controls
+menu_editor_controls	Editor Controls
+menu_show_tutorial_on	Show tutorial: on
+menu_show_tutorial_off	Show tutorial: off
+menu_warn_disconnected_on	Warn about disconnected cells: on
+menu_warn_disconnected_off	Warn about disconnected cells: off
+menu_error_sounds_on	Play error sounds: on
+menu_error_sounds_off	Play error sounds: off
+menu_always_show_storage_on	Always show biomass storage: on
+menu_always_show_storage_off	Always show biomass storage: off
+menu_pushable_cell_buttons_on	Pushable cell buttons: on
+menu_pushable_cell_buttons_off	Pushable cell buttons: off
+menu_copy_plan_on_possess_on	Switch body plan when possessing: on
+menu_copy_plan_on_possess_off	Switch body plan when possessing: off
+menu_clip_cursor_on	Restrict cursor to window: on
+menu_clip_cursor_off	Restrict cursor to window: off
+menu_hardware_cursor_on	Mouse cursor: Hardware
+menu_hardware_cursor_off	Mouse cursor: Software
+menu_toggle_seek_on	Toggle seek: on
+menu_toggle_seek_off	Toggle seek: off
+menu_toggle_ability_on	Toggle ability: on
+menu_toggle_ability_off	Toggle ability: off
+menu_gamepad_cursor_sens	Gamepad Cursor Sensitivity
+menu_gamepad_deadzone	Gamepad Deadzone
+menu_screenshake	Screenshake
+menu_brightness	Gamma
+menu_contrast	Contrast
+menu_pause_on_unfocus_on	Pause when window loses focus: On
+menu_pause_on_unfocus_off	Pause when window loses focus: Off
+menu_console_on	Developer console (%s): on
+menu_console_off	Developer console (%s): off
+menu_load_sandbox	Load Sandbox
+menu_new_sandbox	New Sandbox
+menu_new_sandbox_locked	Locked
+menu_spawn_creatures_on	Spawn creatures: Yes
+menu_spawn_creatures_off	Spawn creatures: No
+menu_map_normal	Map: Normal
+menu_map_circle	Map: Circle
+menu_map_empty	Map: Empty
+menu_map_beach	Map: Beach
+menu_map_locked	Map: ??? (locked)
+menu_link_copied	link copied!
+menu_wishlist	Demo
+menu_full_game	Check out the full game
+menu_seed	seed: %u
+menu_rebind_promp	press button (esc to cancel)
+keybind_forward	Forward
+keybind_backward	Backward
+keybind_left	Left
+keybind_right	Right
+keybind_control_mode	Switch Control Mode
+keybind_ability0	Ability 1
+keybind_ability1	Ability 2
+keybind_ability2	Ability 3
+keybind_seek	Seek
+keybind_hide	Hide
+keybind_interact	Interact
+keybind_map	Map
+keybind_zoom_in	Zoom In
+keybind_zoom_out	Zoom Out
+keybind_edit	Edit
+keybind_inspect	Inspect
+keybind_console	Open Dev Console
+keybind_increase_brush_size	Increase Brush Size
+keybind_decrease_brush_size	Decrease Brush Size
+keybind_selection_tool	Selection Tool
+keybind_draw_tool	Draw Tool
+keybind_fill_tool	Fill Tool
+keybind_toggle_symmetry	Toggle Symmetry
+keybind_toggle_icons	Toggle Icons
+keybind_toggle_stash	Toggle Save Panel
+keybind_editor_up	Editor Up
+keybind_editor_down	Editor Down
+keybind_editor_left	Editor Left
+keybind_editor_right	Editor Right
+credits_main_dev	Game Design, Programming, Art, Sound Effects:
+credits_kyler	Kyler Natividad
+credits_creature_design	Additional Creature Design:
+credits_keith	Keith Sammut
+credits_music	Music:
+credits_phrakture	Original soundtrack by Phrakture (Nafeu Nasir)
+credits_libraries	Libraries:
+credits_msf_gif	msf_gif.h by Miles
+credits_stb	various stb libraries by Sean T. Barrett
+credits_luajit	LuaJIT by Mike Pall
+credits_lz4	libLZ4 by Yann Collet
+credits_font	Font:
+credits_creato_display	Creato Display by Anugrah Pasau
+credits_special_thanks	Special Thanks:
+credits_mom_dad	Mom & Dad
+credits_you	And YOU!
+stats_rta	Real time:
+stats_igt	In-game time:
+stats_xp	XP collected:
+stats_level	Level:
+stats_creature_deaths	Deaths witnessed:
+biome_modifier_lava	It's hot in here
+biome_modifier_cold	The walls are icy
+biome_modifier_dark	It's dark in here
+biome_modifier_small	These creatures are smaller than you remember
+biome_modifier_big	Everything is bigger here
+biome_modifier_gas	Where's that smell coming from
+biome_modifier_lightning	The sound of thunder rings around you
+biome_modifier_xp	This feels like a good place to grow
+biome_modifier_safe	The water here is calming and rejuvinating
+biome_modifier_anger	The creatures have gone mad
+biome_modifier_flow	These waters are turbulent
+biome_modifier_slime	Everything's sticky
+cell_NONE_name	Nothing	nothing
+cell_NONE_desc	If you're seeing this something is wrong
+cell_BODY_name	Basic cell
+cell_BODY_desc	A basic structural cell
+cell_SWIM_name	Speedy cell
+cell_SWIM_desc	A cell with a fast swim speed
+cell_SEEK_name	Seeker cell
+cell_SEEK_desc	Gets pushed away from your body toward your mouse cursor when you press [{extend_button}], or away from your mouse cursor when you press [{retract_button}]
+cell_HARD_name	Hard cell
+cell_HARD_desc	A rigid and durable structural cell. Resistant to spikes and explosions, but has high drag
+cell_SLIP_name	Slippery cell
+cell_SLIP_desc	A sleek, squishy cell with very low drag
+cell_LIGT_name	Lightweight cell
+cell_LIGT_desc	A basic lightweight cell
+cell_MASS_name	Heavy cell
+cell_MASS_desc	A very heavy cell. Resistant to spikes and explosions
+cell_BONE_name	Ossifying cell
+cell_BONE_desc	Makes itself and adjacent cells rigid when electrically activated
+cell_FLEX_name	Flex cell
+cell_FLEX_desc	A flexible cell
+cell_ELST_name	Elastic cell
+cell_ELST_desc	A stretchy cell
+cell_VEIN_name	Vascular cell
+cell_VEIN_desc	A cell with a high biomass transfer rate
+cell_SYNC_name	Synchronized cell
+cell_SYNC_desc	Shares biomass with every other synchronized cell in range
+cell_TRG0_name	Ability trigger cell 1
+cell_TRG0_desc	Produces an electrical signal when you press [{ability_button0}] (right click now to cycle button)
+cell_TRG1_name	Ability trigger cell 2
+cell_TRG1_desc	Produces an electrical signal when you press [{ability_button1}] (right click now to cycle button)
+cell_TRG2_name	Ability trigger cell 3
+cell_TRG2_desc	Produces an electrical signal when you press [{ability_button2}] (right click now to cycle button)
+cell_ETRG_name	Seek trigger cell
+cell_ETRG_desc	Produces an electrical signal when you try to seek/hide [{extend_button}]/[{retract_button}]
+cell_MUSL_name	Muscle cell
+cell_MUSL_desc	Contracts when it recieves an electrical signal
+cell_INFL_name	Inflating cell
+cell_INFL_desc	Inflates when it recieves an electrical signal
+cell_HART_name	Heart cell
+cell_HART_desc	Heart cells have high biomass storage and regeneration, but are vulnerable to spikes and explosions. Having enough heart cells is important to make sure you have the biomass storage to survive
+cell_GLOW_name	Glowing cell
+cell_GLOW_desc	Emits light when electrically activated
+cell_EYEE_name	Light detector cell
+cell_EYEE_desc	Creates an electrical signal when it sees light matching its color. Brighter colors create higher voltage, and less saturated colors are sensitive to a wider range of hues.
+cell_SING_name	Musical cell
+cell_SING_desc	Plays a note when electrically activated. The color of the cell changes the note played
+cell_EARR_name	Listening cell
+cell_EARR_desc	Creates a voltage when a musical cell plays a note corresponding to this cells color
+cell_WIRE_name	Conductive cell
+cell_WIRE_desc	Conducts electrical signals
+cell_CAPC_name	Capacitive cell
+cell_CAPC_desc	A cell with high capacitance that is slow to electrically charge and discharge
+cell_INDC_name	Inductive cell
+cell_INDC_desc	A cell with high electrical inductance. Can be used to make oscillating signals
+cell_SINK_name	Heat sink cell
+cell_SINK_desc	A cell with high thermal conductivity and heat capacity
+cell_AAMP_name	Shocking cell
+cell_AAMP_desc	When electrically activated it will arc, shocking struck cells and dealing a low amount of damage. After arcing its voltage will drop to 0
+cell_ZAP!_name	Lightning cell
+cell_ZAP!_desc	Electrically activate then deactivate to emit lightning, with strength based on the peak voltage
+cell_LASR_name	Laser cell
+cell_LASR_desc	Emits a damaging laser beam when electrically activated. It will overheat if turned on for too long
+cell_SPIK_name	Spiky cell
+cell_SPIK_desc	A spiky cell that damages other cells on contact. Spikes with more open sides deal more damage. Slow
+cell_HAMR_name	Impact cell
+cell_HAMR_desc	Creates a small explosion when it collides at high speed. Explosion does not deal self damage. Damage increases with speed
+cell_BOMB_name	Explosive cell
+cell_BOMB_desc	Explodes when destroyed or electrically activated. Explosions are larger when hot
+cell_STAY_name	Stasis cell
+cell_STAY_desc	When electrically activated, it will create a stasis bubble that hinders the motion of all cells within
+cell_FEEL_name	Feeler cell
+cell_FEEL_desc	Produces an electrical signal when it or an adjacent cell touches something
+cell_PROX_name	Proximity detecting cell
+cell_PROX_desc	Produces an electrical signal when there is a nearby enemy
+cell_LOOK_name	Lookout cell
+cell_LOOK_desc	Produces an electrical signal when an enemy creature crosses its line of sight. The produced voltage is stronger at shorter distances
+cell_GRND_name	Grounded cell
+cell_GRND_desc	An electrically grounded cell that is resistant to shocks
+cell_ONNN_name	Power switch cell
+cell_ONNN_desc	Toggles on or off when electrically activated
+cell_CHRG_name	Charging cell
+cell_CHRG_desc	When powered it will slowly charge. After it is de-powered it will discharge a high voltage for a short time. The discharge voltage is based on how long it was charged for
+cell_BATT_name	Always on cell
+cell_BATT_desc	Generates a constant voltage
+cell_NBAT_name	Always negative cell
+cell_NBAT_desc	Generates a constant negative voltage
+cell_MDET_name	Detach detector cell
+cell_MDET_desc	Generates an electrical signal if it is detached from the main body
+cell_STIK_name	Sticky cell
+cell_STIK_desc	Sticks to cells it touches, releases if electrified. Weakens over time while attached and shares stickiness with neighboring sticky cells
+cell_LINK_name	Linking cell
+cell_LINK_desc	When powered it will attract other powered linking cells and permanently attach on contact. Detaches and repels with negative voltage
+cell_SELF_name	Self-colliding cell
+cell_SELF_desc	A cell that can collide with other cells in your body
+cell_GATE_name	Growth gating cell
+cell_GATE_desc	Prevents itself and neighboring cells from transfering biomass when it is electrified
+cell_BREK_name	Breakaway cell
+cell_BREK_desc	Dies when it is electrified
+cell_RSRV_name	Reserve cell
+cell_RSRV_desc	When electrically activated, it will destroy itself to grant a total of 36 stored biomass to all neighboring cells, divided evenly between them
+cell_STEM_name	Stem cell
+cell_STEM_desc	When electrically activated, it will copy the cell type of its highest voltage neighbor
+cell_GROW_name	Propagating cell
+cell_GROW_desc	When electrically activated, it will temporarily use your unspent biomass to create a cell in adjacent open spaces. The new cell will be a copy of the cell across from the open space
+cell_COLR_name	Painting cell
+cell_COLR_desc	When electrically activated, it will recolor cells in a radius around it
+cell_HDET_name	Health monitor cell
+cell_HDET_desc	Creates a voltage proportional to its stored biomass
+cell_SPED_name	Speedometer cell
+cell_SPED_desc	Creates a voltage proportional to its speed
+cell_JETT_name	Jet cell
+cell_JETT_desc	Fires a jet of water to propel itself when it recieves an electric signal
+cell_ACID_name	Acid cell
+cell_ACID_desc	Sprays out acid that damages surface cells which touch it when electrically activated
+cell_INKY_name	Ink cell
+cell_INKY_desc	Sprays out ink which obscures the vision of creatures that touch it
+cell_PROJ_name	Projecting cell
+cell_PROJ_desc	Launches adjacent cells outward as single cell projectiles with reduced drag
+cell_SPIN_name	Spinning cell
+cell_SPIN_desc	Creates a torque when electrically activated
+cell_SUCK_name	Vacuum cell
+cell_SUCK_desc	Sucks in cells and water around it when electrically activated
+cell_TLKN_name	Telekinetic cell
+cell_TLKN_desc	Will telekinetically grab creatures at a distance when electrically activated. Voltage controls the grab distance
+cell_LECH_name	Leeching cell
+cell_LECH_desc	Steals stored biomass from cells it collides with. Non-lethal
+cell_INJC_name	Health infusing cell
+cell_INJC_desc	Gives stored biomass to cells it collides with. Reverse of leeching
+cell_XPST_name	Experience stealing cell
+cell_XPST_desc	Steals experience from creatures it contacts without killing them
+cell_VENM_name	Venomous cell
+cell_VENM_desc	Poisons any cells it touches
+cell_POIS_name	Poisonous cell
+cell_POIS_desc	Poisons itself when electrically activated. It and adjacent cells are passively immune to poison, and bleed poisonous blood
+cell_ANGY_name	Angry neuron
+cell_ANGY_desc	When this neuron is electrically activated it will make you swim towards enemies
+cell_FALO_name	Follower neuron
+cell_FALO_desc	When this neuron is electrically activated it will cause detached body parts to swim towards the parent body
+cell_WAND_name	Wandering neuron
+cell_WAND_desc	When this neuron is electrically activated it will make you wander aimlessly
+cell_MNIN_name	Obedient neuron
+cell_MNIN_desc	When this neuron is electrically activated it will cause you to move towards your cursor when you press [{extend_button}]
+cell_FEAR_name	Fearful neuron
+cell_FEAR_desc	When this neuron is electrically activated it will make you avoid nearby walls and creatures
+cell_WAIT_name	Hesitant neuron
+cell_WAIT_desc	When this neuron is electrically activated it will make you try staying near the location it was first activated
+cell_MIND_name	Mind control cell
+cell_MIND_desc	Sends your brain signals to creatures it contacts
+cell_LOVE_name	Charming cell
+cell_LOVE_desc	Temporarily converts creatures it touches to your team
+cell_SLIC_name	Slicing cell
+cell_SLIC_desc	Cells it contacts will be split from adjacent cells and prevented from regenerating for a short time
+cell_PHAS_name	Phasing cell
+cell_PHAS_desc	Makes itself and adjacent cells able to partially travel through solid material when it is electrically activated
+cell_HEAT_name	Heat pumping cell
+cell_HEAT_desc	When electrically activated, it will pump heat from itself to the environment and cells it contacts
+cell_RADD_name	Radiant cell
+cell_RADD_desc	Radiates heat when electrically activated, heating all nearby cells. Voltage controls the radius
+cell_THRM_name	Thermoelectric cell
+cell_THRM_desc	Generates a voltage proportional to its temperature
+cell_EMAG_name	Electromagnetic cell
+cell_EMAG_desc	Creates a magnetic field when electrically activated. If the cell is on the surface of the body the axis of the magnetic field will be oriented outward, otherwise it will point into the third dimension
+cell_ROOT_name	Root cell
+cell_ROOT_desc	Digs inside walls it touches, and rapidly regenerates biomass while inside
+cell_WALL_name	Anchor cell
+cell_WALL_desc	This cell is attracted to nearby walls when it is electrified
+cell_NEGA_name	Negating cell
+cell_NEGA_desc	This cell will electrically connect its opposing neighbors, but with negative of each other's voltage
+cell_OPTO_name	Electric isolator cell
+cell_OPTO_desc	If any neighboring cells are above 0.25 volts, then this cell will power the opposite neighbor with -1 volt
+cell_TRNS_name	Transistor cell
+cell_TRNS_desc	If any side is negatively powered, it will conduct electricity between the two sides opposite in a Y shape
+cell_MIXD_name	Combo Cell
+cell_MIXD_desc	A combination of {combo_cells}
+cell_PORT_name	Waypoint Cell
+cell_PORT_desc	???
+cell_CRAB_name	Cancer Cell
+cell_CRAB_desc	Will slowly expand to add more cancer cells to your body plan. Cannot be removed while you have the cancer mutation
+mut_CHAIN_LIGHTNING_name	Chain lightning
+mut_CHAIN_LIGHTNING_desc	You take 10% damage and stun from lightning, and take no self-damage from lightning
+mut_BUDDING_name	Budding
+mut_BUDDING_desc	For 10 seconds from the time they detach, parts detached from your body can regenerate biomass and grow cells that are not part of your main body
+mut_EXPLOSIVE_RES_name	Explosive resistance
+mut_EXPLOSIVE_RES_desc	You take 10% damage from explosions, and explosions are non-lethal
+mut_MUTAGENIC_POISON_name	Mutagenic poison ({mutagenic_poison})
+mut_MUTAGENIC_POISON_desc	Your poison will transform afflicted cells with 20% stored biomass or less into a cell type of your choice
+mut_TOXIC_BLOOD_name	Toxic blood
+mut_TOXIC_BLOOD_desc	All your cells bleed poisonous blood, and you are immune to poisonous blood
+mut_REBIRTH_name	Rebirth
+mut_REBIRTH_desc	If your main body dies your consciousness will transfer to your healthiest body part that detached up to 20 seconds ago
+mut_DRIFTING_name	Drifting
+mut_DRIFTING_desc	You have increased acceleration and greatly reduced drag in the direction you are moving. You can freely drift by holding any ability activation button
+mut_CANCER_name	Cancer
+mut_CANCER_desc	Pick a cell type to make cancerous. Your cost limit increases by 100 times the base cost of the chosen cell type, and your genome size limit increases by 80 Mbp, but you gain a tumor that will slowly take over your body. The tumor will be made of combo cells combining cancer with your chosen cell type. You will die once the cost of the tumor becomes higher than you can afford
+mut_FREEZING_name	Entropy reversal
+mut_FREEZING_desc	Your cells that cause heating will instead freeze and vice versa. Negative effects from freezing will no longer affect you
+mut_REGEN_name	Steady regeneration
+mut_REGEN_desc	Your biomass regeneration is reduced to 25%, but is no longer delayed by damage
+mut_PARASITISM_name	Parasitism
+mut_PARASITISM_desc	Your leeching is greatly amplified, but you can no longer regenerate biomass outside of safe zones
+mut_SMALLER_name	smaller cells
+mut_SMALLER_desc	Your base cell radius is halved
+mut_BIGGER_name	BIGGER cells
+mut_BIGGER_desc	Your base cell radius and range is doubled, and your maximum explosion radius is uncapped
+mut_ECHOLOCATION_name	Echolocation
+mut_ECHOLOCATION_desc	Allows you to detect walls, creatures, and cell types beyond your vision range
+mut_COMBO_SWAP_name	Cell Amalgamation
+mut_COMBO_SWAP_desc	Transforms all cell type pickups in the world from non-combo to combo and vice versa
+mut_RANDOM_COSTS_name	Chaotic costs
+mut_RANDOM_COSTS_desc	Randomizes the base biomass costs of all your cell types. The costs are distributed uniformly on a log scale from 0.25 to 100
+mut_STRAFING_name	Strafing
+mut_STRAFING_desc	Replaces your turning with the ability to move in all directions
+mut_LAVA_WALLS_name	The walls are lava
+mut_LAVA_WALLS_desc	The walls around you mutate into lava, and you only take 1% damage from heat
+mut_OVERCHARGE_name	Overcharge
+mut_OVERCHARGE_desc	The voltage produced by your cells is tripled
+mut_EXPLODING_CORPSS_name	Exploding corpses
+mut_EXPLODING_CORPSS_desc	Creatures that die will explode, and damage from explosions no longer delays your regeneration
+mut_CREATURE_TAMER_name	Creature taming
+mut_CREATURE_TAMER_desc	Allows you to capture nearby creatures with low biomass, converting them to your team. Captured creatures can be summoned from the edit menu
+mut_AMORPHOUS_name	Amorphous
+mut_AMORPHOUS_desc	Become an amorphous blob of cells. All cells cost 1/4th as much and have a 50% larger radius, and you gain a small minimum amount of regeneration. Your body plan will control the number and types of cells in your body but not your shape. Press seek/hide [{extend_button}]/[{retract_button}] to grow in a dirction, this replaces your normal movement
+consumable_instructions	(right click to activate)
+consumable_instructions_active	(will activate when you exit edit mode)
+consumable_creature_name	Creature
+consumable_creature_desc	A captured creature that will fight on your team
+consumable_DIGR_name	Digger
+consumable_DIGR_desc	Destroys walls in a large radius
+consumable_RPOT_name	Regenerator
+consumable_RPOT_desc	Resets your regeneration delay and boosts your regeneration rate for a short time
+consumable_ROLL_name	Reroller
+consumable_ROLL_desc	Rerolls nearby mutations
+consumable_BRNZ_name	Bronze Trophy
+consumable_BRNZ_desc	Gives a large amount of experience
+consumable_SLVR_name	Silver Trophy
+consumable_SLVR_desc	Gives a large amount of experience
+consumable_GOLD_name	Gold Trophy
+consumable_GOLD_desc	Gives a large amount of experience
+tip_0	Fish can roll
+tip_1	Press [{inspect_button}] to inspect yourself or other creatures
+tip_2	The green part of your healthbar represents the total cost of your cells
+tip_3	Stored biomass is used to regrow missing cells
+tip_4	Seeker cells have lowered drag
+tip_5	Sometimes less is more
+tip_6	If your body is split the piece with the most cost+stored biomass will become your main body
+tip_7	Knowledge is valuable; learning is progress
+tip_8	Check out the shortcuts tab in the editor side panel to see useful editor shortcuts
+tip_9	The shape of your body determines how it moves
+tip_10	Collecting more than one copy of a cell type makes it cheaper to use

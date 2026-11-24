@@ -1,0 +1,11 @@
+/build/
+/temp/
+*.exe
+*.dll
+*.zip
+*.pdb
+*.log
+!package/PrimordialisZH.dll
+CMakeFiles/
+CMakeCache.txt
+Testing/

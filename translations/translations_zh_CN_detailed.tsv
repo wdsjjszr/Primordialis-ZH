@@ -1,0 +1,573 @@
+language	zh_CN
+name	简体中文
+storage_display	储量：%.2f
+cost_display	消耗：%.0f/%.0f 生物质
+cost_display_sandbox	消耗：%.0f 生物质
+genome_size_display	基因组大小：%.0f/%.0f Mbp
+genome_size_display_sandbox	基因组大小：%.0f Mbp
+warning_display	警告
+warning_display_fmt	警告 %d/%d
+warning_cost	警告：已超出消耗上限，更改不会生效
+warning_disconnected	警告：未连接的细胞不会生效
+warning_not_available	警告：身体蓝图使用了你尚未拥有的细胞类型，更改不会生效
+biomass_cost	消耗：%.2f 生物质
+biomass_cost_upgrade	消耗：%.2f -> %.2f 生物质
+biomass_storage	储量：%.2f 生物质
+genome_size	基因组大小：%.0f Mbp
+genome_size_with_total	基因组大小：%.0f Mbp（剩余 %.0f Mbp）
+inspector_body_living_name	存活
+inspector_body_dead_name	死亡
+inspector_body_cost_name	细胞消耗：
+inspector_body_cost_value	/%.2f 生物质
+inspector_body_cost_fb_name	细胞消耗：
+inspector_body_cost_fb_value	/%.2e 生物质
+inspector_storage_fb_name	储存的生物质：
+inspector_storage_fb_value	/%.2e 生物质
+inspector_type_name	细胞类型：
+inspector_type_value	%.32s
+inspector_cell_cost_name	消耗：
+inspector_cell_cost_value	 生物质
+inspector_storage_name	储存的生物质：
+inspector_storage_value	/%.2f 生物质
+inspector_voltage_name	电压：
+inspector_voltage_value	 V
+inspector_temperature_name	温度：
+inspector_temperature_value	 温度
+inspector_poison_name	毒素：
+inspector_poison_value	 毒素
+inspector_speed_name	速度：
+inspector_speed_value	 速度
+inspector_body_properties	身体属性
+inspector_cell_properties	细胞属性
+INSP_NONE	概览
+INSP_COST	消耗
+INSP_HEALTH	储存的生物质
+INSP_VOLTAGE	电压
+INSP_TEMPERATURE	温度
+INSP_POISON	毒素
+INSP_SPEED	速度
+you_died	你死了
+you_won	飞升成功！
+game_over_edit	按 [%s] 查看或保存最终身体蓝图
+save_gif	保存 GIF
+mutation_select	按 [%s] 选择突变
+mutation_imbue	放置一种要灌注的细胞类型
+cell_select	按 [%s] 拾取
+cell_select_exceeds	超出基因组大小上限，丢弃细胞类型以腾出空间
+cell_combo	放置一种要组合的细胞类型
+cell_drop	丢弃
+tool_select	选择工具
+tool_draw	绘制工具
+tool_fill	填充工具
+tool_symmetry	切换对称模式
+tool_icons	切换细胞图标
+tool_save	保存身体蓝图
+tool_reload	重新加载身体蓝图
+tool_explore	打开存档文件夹
+tool_upload	上传至创意工坊
+symmetry_mirror	双侧对称
+symmetry_C2	二重旋转对称
+symmetry_C3	三重旋转对称
+workshop_thumbnail	设置创意工坊缩略图
+new_workshop_item	新建创意工坊物品
+stool_pause	播放/暂停
+stool_move	移动生物
+stool_possess	附身生物
+stool_team	选择队伍
+stool_respawn	重生
+stool_spawn	生成生物
+stool_delete	删除生物
+stool_explode	引爆
+stool_mutate	突变
+stool_combo	组合
+stool_terraform	改造地形
+prompt_possess	请选择要附身的生物
+prompt_team	请选择队伍
+prompt_spawn	正在生成生物（按住 %s 可连续生成）
+prompt_delete	正在删除生物（按住 %s 可连续删除）
+prompt_mutate	突变（右键移除）
+prompt_imbue	为 %s 选择细胞
+prompt_map_export	正在导出地图区域，左键/右键添加/移除六边格，按 O 设置原点，按 F7 保存
+team_red	红队
+team_blue	蓝队
+team_green	绿队
+team_yellow	黄队
+team_none	无队伍
+terraform_coarse	粗略挖掘
+terraform_flow	水流
+terraform_biome	生态区
+terraform_grid	显示地图网格
+tab_stash	暂存
+tab_saved	已保存
+tab_history	历史记录
+tab_species	物种
+tab_workshop	创意工坊
+tab_help	快捷键
+workshop_help	你在 Steam 创意工坊订阅的身体蓝图会显示在这里
+help_misc	全局：
+help_undo_l	撤销
+help_undo_r	Ctrl + Z
+help_redo_l	重做
+help_redo_r	Ctrl + Y | Ctrl + Shift + Z
+help_save_l	保存身体蓝图
+help_save_r	Ctrl + S
+help_search_l	筛选细胞类型
+help_search_r	Ctrl + F
+help_search_forward_l	下一个筛选结果
+help_search_forward_r	Enter
+help_search_reverse_l	上一个筛选结果
+help_search_reverse_r	Shift + Enter
+help_pick_l	吸取细胞类型/颜色
+help_pick_r	Alt + 左键
+help_pan_l	平移视图
+help_pan_r	按住中键拖动
+help_zoom_l	缩放
+help_zoom_r	滚动滚轮
+help_tool_select	选择工具：
+help_add_l	添加到选区
+help_add_r	按住 Shift
+help_mirror_l	镜像
+help_mirror_r	双击选区
+help_duplicate_l	复制
+help_duplicate_r	按住 Ctrl 拖动
+help_delete_l	删除
+help_delete_r	X | Backspace | Delete
+help_cut_l	剪切
+help_cut_r	Ctrl + X
+help_copy_l	复制
+help_copy_r	Ctrl + C
+help_paste_l	粘贴
+help_paste_r	Ctrl + V
+help_stash_l	暂存选区
+help_stash_r	拖到右侧面板
+help_tool_draw	绘制工具：
+help_line_l	绘制直线
+help_line_r	按住 Ctrl
+help_size_l	调整画笔大小
+help_size_r	Shift + 滚轮
+help_tool_fill	填充工具：
+help_fill_all_l	填充所有非连通区域
+help_fill_all_r	按住 Ctrl
+help_panel	右侧面板：
+help_tab_l	切换标签页
+help_tab_r	Ctrl + 滚轮
+help_mode_color	着色模式：
+help_pin_l	固定色板颜色
+help_pin_r	右键
+context_rename	重命名
+context_copy	复制到已保存
+context_duplicate	创建副本
+context_folder	新建文件夹
+context_delete	删除
+map_prompt	按 [%s] 切换地图视图
+gamepad_cursor_prompt	按右摇杆切换光标模式
+tutorial_edit_prompt	按 [%s] 修改身体蓝图
+tutorial_intro	这里是身体蓝图编辑器，你可以在此修改自己的身体蓝图。点击界面元素可查看相关说明
+tutorial_exit	点击这里关闭教程文本（可在设置中重新启用）
+tutorial_cell_types	这里列出了身体蓝图可用的细胞类型。你可以拖动它们来调整顺序，也可以点击某个细胞来选中它。使用绘制或填充工具可将所选细胞添加到身体蓝图中。探索世界时还能发现新的细胞类型
+tutorial_tool_select	这是选择工具。你可以在身体蓝图视图中单击并拖动，选中一组细胞。选中后，拖动选区中心可移动细胞，拖动边缘可旋转，双击可镜像。也可以分别用 Ctrl+C、Ctrl+X 和 Ctrl+V 复制、剪切和粘贴
+tutorial_tool_draw	这是绘制工具。在身体蓝图视图中按住左键可添加当前选中的细胞类型，按右键可删除细胞。按住 Alt 并左键单击可从身体蓝图中吸取细胞类型；按住 Ctrl 单击则可绘制直线
+tutorial_tool_fill	这是填充工具。它与绘制工具相似，但会作用于成组的细胞。单击时按住 Ctrl，可影响某一类型的所有细胞，而不仅是彼此相连的细胞
+tutorial_tool_symmetry	此按钮用于切换对称模式。启用后，你所做的一切操作都会沿对称轴同步镜像。拖动对称线上的小圆点可以改变对称中心。共有三种基本对称方式：镜像、二重旋转和三重旋转。组合使用它们，可以形成六边形网格中绕一点的其他所有对称方式
+tutorial_tool_icons	此按钮用于切换身体蓝图中是否显示细胞图标
+tutorial_tool_save	此按钮会将当前身体蓝图保存到你的蓝图库中
+tutorial_tool_reload	此按钮会重新加载已保存的身体蓝图。若你手动修改了身体蓝图文件，此功能会很有用
+tutorial_tool_explore	此按钮会在电脑的文件管理器中打开身体蓝图的存档位置
+tutorial_tool_upload	使用此按钮可将身体蓝图上传到 Steam 创意工坊
+tutorial_save_panel	这是保存面板。你可以把选中的细胞组拖到这里暂存，暂存内容只会保留到本局结束。若要跨局保留身体蓝图，请点击保存面板底部的保存按钮，或按 Ctrl+S。历史记录标签页可以查看身体蓝图的撤销历史；点击其中的历史状态，或按 Ctrl+Z / Shift+Ctrl+Z，即可撤销和重做
+tutorial_viewport	这里是身体蓝图视图。你可以在此查看当前身体蓝图，并使用各种工具进行修改
+tutorial_rotate	这些箭头按钮可以改变身体蓝图的朝向。身体蓝图的上方会被视为前进方向
+tutorial_color	这是着色模式，可用自定义颜色装饰你的生物。颜色不会影响玩法
+tutorial_mode	此按钮用于在细胞模式和着色模式之间切换
+tutorial_drop	把细胞类型拖到右上角即可丢弃
+tutorial_cost	生物质消耗决定了细胞生长后需要吸收多少储存的生物质才能正常运作。所有细胞的生物质总消耗会显示在生命条的绿色部分。当生命条低于生物质最大总消耗的一半时，你就会死亡。你可使用的总消耗有上限，并会随升级提高
+tutorial_genome_size	这里显示基因组大小，单位为百万碱基对（Mbp）。基因组大小上限决定了你能拥有多少种不同的细胞类型。越强力的细胞所需基因组空间越大。你可以把不用的细胞类型拖到右上角丢弃，为新细胞类型腾出空间。基因组大小上限会随升级提高
+tutorial_storage	这里显示身体蓝图的生物质数据。生物质储量实质上就是生命值，所有细胞储存的生物质总量会显示在生命条的白色部分。细胞受伤时该数值会下降，降至 0 时细胞就会被摧毁。每个细胞都有自己的生物质储量，但生物质会在相连的细胞之间流动
+menu_confirm_changes	保留更改吗？将在 %.0f 秒后还原……
+menu_confirm_new_run	开始新一局吗？当前进度将会丢失
+menu_warn_old_save	警告：此存档来自较旧版本，可能会出现异常
+menu_yes	是
+menu_no	否
+menu_continue	继续
+menu_new_game	新游戏
+menu_sandbox	沙盒模式
+menu_controls	控制
+menu_audio_video	音频/视频
+menu_game	游戏
+menu_credits	制作人员
+menu_main_menu	主菜单
+menu_save_quit	保存并退出
+menu_quit	退出
+menu_game_volume	游戏音量
+menu_music_volume	音乐音量
+menu_show_fps_on	显示帧率：开
+menu_show_fps_off	显示帧率：关
+menu_cap_framerate_on	限制帧率：开
+menu_cap_framerate_off	限制帧率：关
+menu_max_framerate	最高帧率
+menu_thread_count	线程数
+menu_thread_count_auto	自动
+menu_fullscreen_on	全屏：无边框
+menu_fullscreen_off	全屏：关
+menu_window_size	窗口大小：
+menu_presets	预设
+menu_resolution	分辨率：
+menu_replay_recorder_on	回放录制（F11）：开
+menu_replay_recorder_off	回放录制（F11）：关
+menu_replay_frames	回放帧数（30 fps）：%d
+menu_background_effects_on	背景特效：开
+menu_background_effects_off	背景特效：关
+menu_reflections_on	反射：开
+menu_reflections_off	反射：关
+menu_distortions_on	扭曲效果：开
+menu_distortions_off	扭曲效果：关
+menu_limit_particles_on	限制粒子：开
+menu_limit_particles_off	限制粒子：关
+menu_max_particles	装饰粒子上限：%d
+menu_game_controls	游戏控制
+menu_editor_controls	编辑器控制
+menu_show_tutorial_on	显示教程：开
+menu_show_tutorial_off	显示教程：关
+menu_warn_disconnected_on	未连接细胞警告：开
+menu_warn_disconnected_off	未连接细胞警告：关
+menu_error_sounds_on	播放错误提示音：开
+menu_error_sounds_off	播放错误提示音：关
+menu_always_show_storage_on	始终显示生物质储量：开
+menu_always_show_storage_off	始终显示生物质储量：关
+menu_pushable_cell_buttons_on	可推动细胞按钮：开
+menu_pushable_cell_buttons_off	可推动细胞按钮：关
+menu_copy_plan_on_possess_on	附身时切换身体蓝图：开
+menu_copy_plan_on_possess_off	附身时切换身体蓝图：关
+menu_clip_cursor_on	将光标限制在窗口内：开
+menu_clip_cursor_off	将光标限制在窗口内：关
+menu_hardware_cursor_on	鼠标光标：硬件
+menu_hardware_cursor_off	鼠标光标：软件
+menu_toggle_seek_on	切换牵引状态：开
+menu_toggle_seek_off	切换牵引状态：关
+menu_toggle_ability_on	切换能力状态：开
+menu_toggle_ability_off	切换能力状态：关
+menu_gamepad_cursor_sens	手柄光标灵敏度
+menu_gamepad_deadzone	手柄死区
+menu_screenshake	屏幕震动
+menu_brightness	伽马
+menu_contrast	对比度
+menu_pause_on_unfocus_on	窗口失去焦点时暂停：开
+menu_pause_on_unfocus_off	窗口失去焦点时暂停：关
+menu_console_on	开发者控制台（%s）：开
+menu_console_off	开发者控制台（%s）：关
+menu_load_sandbox	加载沙盒
+menu_new_sandbox	新建沙盒
+menu_new_sandbox_locked	未解锁
+menu_spawn_creatures_on	生成生物：是
+menu_spawn_creatures_off	生成生物：否
+menu_map_normal	地图：标准
+menu_map_circle	地图：环形
+menu_map_empty	地图：空白
+menu_map_beach	地图：海滩
+menu_map_locked	地图：???（未解锁）
+menu_link_copied	链接已复制！
+menu_wishlist	试玩版
+menu_full_game	查看完整版游戏
+menu_seed	种子：%u
+menu_rebind_promp	请按下按键（Esc 取消）
+keybind_forward	前进
+keybind_backward	后退
+keybind_left	向左
+keybind_right	向右
+keybind_control_mode	切换控制模式
+keybind_ability0	能力 1
+keybind_ability1	能力 2
+keybind_ability2	能力 3
+keybind_seek	牵引
+keybind_hide	排斥
+keybind_interact	互动
+keybind_map	地图
+keybind_zoom_in	放大
+keybind_zoom_out	缩小
+keybind_edit	编辑
+keybind_inspect	检视
+keybind_console	打开开发者控制台
+keybind_increase_brush_size	增大画笔
+keybind_decrease_brush_size	减小画笔
+keybind_selection_tool	选择工具
+keybind_draw_tool	绘制工具
+keybind_fill_tool	填充工具
+keybind_toggle_symmetry	切换对称模式
+keybind_toggle_icons	切换图标
+keybind_editor_up	编辑器上移
+keybind_editor_down	编辑器下移
+keybind_editor_left	编辑器左移
+keybind_editor_right	编辑器右移
+credits_main_dev	游戏设计、程序、美术、音效：
+credits_kyler	Kyler Natividad
+credits_creature_design	其他生物设计：
+credits_keith	Keith Sammut
+credits_music	音乐：
+credits_phrakture	原声音乐由 Phrakture（Nafeu Nasir）创作
+credits_libraries	程序库：
+credits_msf_gif	msf_gif.h，作者 Miles
+credits_stb	多个 stb 程序库，作者 Sean T. Barrett
+credits_luajit	LuaJIT，作者 Mike Pall
+credits_lz4	libLZ4，作者 Yann Collet
+credits_font	字体：
+credits_creato_display	Creato Display，作者 Anugrah Pasau
+credits_special_thanks	特别鸣谢：
+credits_mom_dad	爸爸妈妈
+credits_you	还有你！
+stats_rta	现实时间：
+stats_igt	游戏内时间：
+stats_xp	获得的经验：
+stats_level	等级：
+stats_creature_deaths	目睹的死亡数：
+biome_modifier_lava	这里热得要命
+biome_modifier_cold	墙壁上结满了冰
+biome_modifier_dark	这里一片漆黑
+biome_modifier_small	这些生物比印象中更小
+biome_modifier_big	这里的一切都更大
+biome_modifier_gas	这股味道是从哪儿来的？
+biome_modifier_lightning	四周回荡着雷鸣
+biome_modifier_xp	这里似乎很适合成长
+biome_modifier_safe	这里的水流平静，令人恢复活力
+biome_modifier_anger	这些生物都发狂了
+biome_modifier_flow	这里的水流十分湍急
+cell_NONE_name	无
+cell_NONE_desc	如果你看到了这段文字，说明哪里出错了
+cell_BODY_name	基础细胞
+cell_BODY_desc	一种基础的结构细胞，没有任何特殊能力
+cell_SWIM_name	迅捷细胞
+cell_SWIM_desc	游动速度很快的细胞
+cell_SEEK_name	牵引细胞
+cell_SEEK_desc	按下 [{extend_button}] 时，细胞会受到推力，尝试向鼠标光标方向移动；按下 [{retract_button}] 时，会尝试远离鼠标光标。该细胞柔韧且阻力较低
+cell_HARD_name	硬质细胞
+cell_HARD_desc	坚硬耐用的结构细胞。能抵抗尖刺和爆炸，但阻力很大。比大多数其他细胞略重
+cell_SLIP_name	滑溜细胞
+cell_SLIP_desc	柔软且阻力极低的细胞
+cell_LIGT_name	轻质细胞
+cell_LIGT_desc	一种基础的轻质细胞，略为柔软且富有韧性
+cell_MASS_name	重质细胞
+cell_MASS_desc	非常沉重且坚硬的细胞，能抵抗尖刺和爆炸
+cell_BONE_name	骨化细胞
+cell_BONE_desc	电压高于 0.5 V 时，使自身及相邻细胞变得刚硬
+cell_FLEX_name	柔韧细胞
+cell_FLEX_desc	一种柔韧的细胞，导热性较差
+cell_ELST_name	弹性细胞
+cell_ELST_desc	一种富有弹性的细胞，导热性较差
+cell_VEIN_name	血管细胞
+cell_VEIN_desc	生物质传输速率很高的细胞
+cell_SYNC_name	同步细胞
+cell_SYNC_desc	与所有其他同步细胞共享生物质
+cell_TRG0_name	能力触发细胞 1
+cell_TRG0_desc	按下 [{ability_button0}] 时输出 1.0 V，否则放电（右键单击可循环切换按键）
+cell_TRG1_name	能力触发细胞 2
+cell_TRG1_desc	按下 [{ability_button1}] 时输出 1.0 V，否则放电（右键单击可循环切换按键）
+cell_TRG2_name	能力触发细胞 3
+cell_TRG2_desc	按下 [{ability_button2}] 时输出 1.0 V，否则放电（右键单击可循环切换按键）
+cell_ETRG_name	牵引触发细胞
+cell_ETRG_desc	被牵引/排斥（[{extend_button}]/[{retract_button}]）时产生电压，否则放电。输出电压介于 0.5 V 至 1.0 V，离光标越远，电压越高
+cell_MUSL_name	肌肉细胞
+cell_MUSL_desc	收缩幅度与电压成正比
+cell_INFL_name	膨胀细胞
+cell_INFL_desc	膨胀幅度与电压成正比
+cell_HART_name	心脏细胞
+cell_HART_desc	心脏细胞拥有很高的生物质储量和再生速度，但容易受到尖刺和爆炸伤害。拥有足够的心脏细胞，才能确保有足够的生物质储量存活下去
+cell_GLOW_name	发光细胞
+cell_GLOW_desc	发光半径与电压成正比
+cell_EYEE_name	感光细胞
+cell_EYEE_desc	看到与自身颜色相符的光线时产生电压。颜色越亮，产生的电压越高；饱和度越低，则能感应越广的色相范围
+cell_SING_name	音乐细胞
+cell_SING_desc	演奏音符，音量与电压成正比。细胞的色相决定音符，亮度越高，八度越高；饱和度较低时音符会走调，饱和度为 0 时则播放噪声
+cell_EARR_name	听觉细胞
+cell_EARR_desc	当音乐细胞演奏与自身色相对应的音符时产生电压
+cell_WIRE_name	导电细胞
+cell_WIRE_desc	传导热量和电流
+cell_CAPC_name	电容细胞
+cell_CAPC_desc	电容很高、充放电较慢的细胞
+cell_INDC_name	电感细胞
+cell_INDC_desc	电感很高的细胞，可用来产生振荡信号
+cell_SINK_name	散热细胞
+cell_SINK_desc	导热率和热容量都很高的细胞，适合抵御极端温度
+cell_AAMP_name	电弧细胞
+cell_AAMP_desc	电压高于 0.5 V 时会释放电弧，电击命中的细胞并造成与自身电压成正比的少量伤害。释放电弧后，其电压会降至 0 V
+cell_ZAP!_name	雷电细胞
+cell_ZAP!_desc	电压升至 0.5 V 以上后再降至 0.5 V 以下时释放闪电，威力取决于充电与放电之间达到的峰值电压
+cell_LASR_name	激光细胞
+cell_LASR_desc	发射可造成伤害的激光束，威力与电压成正比；自身升温速度也与电压成正比
+cell_SPIK_name	尖刺细胞
+cell_SPIK_desc	接触时会伤害其他细胞。周围空出的边越多，尖刺伤害越高。移动缓慢且质地刚硬
+cell_HAMR_name	冲击细胞
+cell_HAMR_desc	高速碰撞时产生小型爆炸。爆炸不会伤及自身，且速度越快伤害越高
+cell_BOMB_name	爆炸细胞
+cell_BOMB_desc	被摧毁或电压高于 0.5 V 时爆炸。爆炸半径与自身温度成正比
+cell_STAY_name	停滞细胞
+cell_STAY_desc	电压高于 0.5 V 时产生停滞气泡，阻碍范围内所有细胞的运动，阻碍强度与自身电压成正比
+cell_FEEL_name	触须细胞
+cell_FEEL_desc	自身或相邻细胞接触物体时输出 1.0 V，否则放电
+cell_PROX_name	近距感应细胞
+cell_PROX_desc	产生与最近敌人距离成正比的电压
+cell_LOOK_name	警戒细胞
+cell_LOOK_desc	其他细胞穿过其视线时产生电信号。距离越近，产生的电压越高
+cell_GRND_name	接地细胞
+cell_GRND_desc	一种接地的细胞，能够抵抗电击，并会让电连接的细胞迅速放电
+cell_ONNN_name	电源开关细胞
+cell_ONNN_desc	电压高于 0.25 V 时开启，高于 0.8 V 时关闭。开启时输出 0.75 V，否则放电
+cell_CHRG_name	蓄能细胞
+cell_CHRG_desc	通电时缓慢充能，断电后会在短时间内释放高电压。放电电压取决于充能时长
+cell_BATT_name	常开细胞
+cell_BATT_desc	始终输出 1.0 V
+cell_NBAT_name	常负细胞
+cell_NBAT_desc	始终输出 -1.0 V
+cell_MDET_name	脱离检测细胞
+cell_MDET_desc	从主体脱离时输出 1.0 V，否则放电
+cell_STIK_name	黏附细胞
+cell_STIK_desc	黏住接触到的细胞，电压高于 0.5 V 时松开。黏附后会随时间逐渐弱化，并与相邻的黏附细胞共享黏性
+cell_LINK_name	链接细胞
+cell_LINK_desc	电压高于 0.5 V 时吸引其他通电的链接细胞，并在接触时永久连接；电压低于 -0.5 V 时脱离并相互排斥
+cell_SELF_name	自碰撞细胞
+cell_SELF_desc	可以与身体内其他细胞发生碰撞，并且能够导电
+cell_GATE_name	生长门控细胞
+cell_GATE_desc	电压高于 0.5 V 时，阻止自身及相邻细胞传输生物质
+cell_BREK_name	脱落细胞
+cell_BREK_desc	电压高于 0.5 V 时死亡。若相邻细胞的电压高于 0.5 V，该细胞不会重新生长
+cell_RSRV_name	储备细胞
+cell_RSRV_desc	受到电激活时会自毁，并向所有相邻细胞总共提供 36 点储存的生物质，由它们平均分配
+cell_STEM_name	干细胞
+cell_STEM_desc	电压高于 0.25 V 时，会复制电压最高的相邻细胞的类型
+cell_GROW_name	增殖细胞
+cell_GROW_desc	电压高于 0.5 V 时，会利用你尚未占用的生物质消耗额度，在相邻空位生成一个临时细胞。新细胞会复制空位正对面的细胞
+cell_COLR_name	染色细胞
+cell_COLR_desc	通电时，将一定范围内的细胞改为与自身相同的颜色，作用半径与电压成正比
+cell_HDET_name	生命监测细胞
+cell_HDET_desc	产生与自身储存的生物质成正比的电压
+cell_SPED_name	测速细胞
+cell_SPED_desc	产生与自身速度成正比的电压
+cell_JETT_name	喷射细胞
+cell_JETT_desc	喷射水流推动自身，推力与电压成正比
+cell_ACID_name	酸液细胞
+cell_ACID_desc	喷出酸液，伤害与之接触的表层细胞，喷射力度与电压成正比
+cell_INKY_name	墨汁细胞
+cell_INKY_desc	喷出墨汁，遮蔽接触到墨汁的生物视野，喷射力度与电压成正比
+cell_PROJ_name	投射细胞
+cell_PROJ_desc	当投射细胞对面存在空位时，将相邻细胞向外发射，使其成为阻力较低的单细胞投射物，发射力度与电压成正比
+cell_SPIN_name	旋转细胞
+cell_SPIN_desc	产生与电压成正比的扭矩
+cell_SUCK_name	真空细胞
+cell_SUCK_desc	吸入周围的细胞和粒子，吸力与电压成正比；电压为负时则向外推开
+cell_LECH_name	汲取细胞
+cell_LECH_desc	与其他细胞碰撞时窃取其储存的生物质，但不会致死
+cell_INJC_name	生物质输注细胞
+cell_INJC_desc	与其他细胞碰撞时将储存的生物质输送给对方，效果与汲取细胞相反
+cell_XPST_name	经验窃取细胞
+cell_XPST_desc	接触生物时窃取其经验，但不会杀死对方
+cell_VENM_name	施毒细胞
+cell_VENM_desc	使接触到的任何细胞中毒。细胞柔韧且阻力较低
+cell_POIS_name	毒性细胞
+cell_POIS_desc	在自身内部产生毒素，产量与电压成正比。自身及相邻细胞会被动免疫毒素
+cell_ANGY_name	愤怒神经元
+cell_ANGY_desc	电压高于 0.5 V 时，游向并追踪最近的敌人；电压为负时，行为相反
+cell_FALO_name	跟随神经元
+cell_FALO_desc	电压高于 0.5 V 时，使脱离的身体部位游向主体；电压为负时，行为相反
+cell_WAND_name	漫游神经元
+cell_WAND_desc	电压高于 0.5 V 时，漫无目的地游动；电压为负时，受到反方向的力
+cell_MNIN_name	服从神经元
+cell_MNIN_desc	电压高于 0.5 V 时，按下 [{extend_button}] 会游向鼠标光标；电压为负时，行为相反
+cell_FEAR_name	恐惧神经元
+cell_FEAR_desc	电压高于 0.5 V 时，游动并主动避开附近的墙壁和生物；电压为负时，行为相反
+cell_WAIT_name	踌躇神经元
+cell_WAIT_desc	电压高于 0.5 V 时，游向它首次激活时所在的位置；电压为负时，行为相反
+cell_MIND_name	心灵控制细胞
+cell_MIND_desc	将你的操作指令传递给接触到的生物，用你的指令取代它们原本的行动
+cell_LOVE_name	魅惑细胞
+cell_LOVE_desc	暂时将接触到的生物转化到你的队伍
+cell_PHAS_name	相位细胞
+cell_PHAS_desc	按电压比例降低自身及相邻细胞受到的碰撞力，使它们能够穿过其他细胞和墙壁
+cell_HEAT_name	热泵细胞
+cell_HEAT_desc	为自身降温，并加热接触到的细胞；传热速度与电压及自身周围的空边数量成正比
+cell_RADD_name	辐热细胞
+cell_RADD_desc	加热一定范围内的细胞，作用半径与电压成正比
+cell_THRM_name	热电细胞
+cell_THRM_desc	产生与自身温度成正比的电压。导热率高，但热容量较低
+cell_EMAG_name	电磁细胞
+cell_EMAG_desc	产生磁场，作用半径与电压成正比。若细胞位于身体表面，磁场轴会朝向外侧；否则会指向第三维空间。细胞质地刚硬
+cell_ROOT_name	根系细胞
+cell_ROOT_desc	钻入接触到的墙壁，并在墙内快速再生生物质
+cell_WALL_name	锚定细胞
+cell_WALL_desc	受到附近墙壁的吸引，吸引力与电压成正比
+cell_NEGA_name	反相细胞
+cell_NEGA_desc	将两侧相对的相邻细胞电连接，但会令双方接收到彼此电压的相反值
+cell_OPTO_name	电隔离细胞
+cell_OPTO_desc	每有一个相邻细胞的电压高于 0.25 V，该细胞便会以 -1 V 为其正对面的相邻细胞供电
+cell_TRNS_name	晶体管细胞
+cell_TRNS_desc	每当某一侧带有负电压时，就会在与该侧呈 Y 形相对的另外两侧之间导电
+cell_MIXD_name	组合细胞
+cell_MIXD_desc	由 {combo_cells} 组合而成
+cell_PORT_name	路标细胞
+cell_PORT_desc	带正电时吸引蓝色路标，带负电时吸引橙色路标；吸引力与电压绝对值成正比
+cell_CRAB_name	癌细胞
+cell_CRAB_desc	会缓慢扩张，在身体蓝图中加入更多癌细胞。拥有“癌变”突变时无法移除。当身体内细胞的总消耗超过你能负担的上限时，你会死亡
+mut_CHAIN_LIGHTNING_name	连锁闪电
+mut_CHAIN_LIGHTNING_desc	你只会受到闪电 10% 的伤害和眩晕效果，且不会受到自身闪电的伤害
+mut_BUDDING_name	出芽
+mut_BUDDING_desc	身体部位脱离后的 10 秒内，可以再生生物质并生长不属于主体的细胞
+mut_EXPLOSIVE_RES_name	爆炸抗性
+mut_EXPLOSIVE_RES_desc	你只会受到爆炸 10% 的伤害，且爆炸不会致命
+mut_MUTAGENIC_POISON_name	诱变毒素（{mutagenic_poison}）
+mut_MUTAGENIC_POISON_desc	你的毒素会将储存生物质不高于 20% 的中毒细胞转化为你选择的细胞类型
+mut_TOXIC_BLOOD_name	毒血
+mut_TOXIC_BLOOD_desc	你的所有细胞都会流出有毒血液，并且免疫有毒血液
+mut_REBIRTH_name	重生
+mut_REBIRTH_desc	若主体死亡，你的意识会转移到 20 秒内脱离的身体部位中生命状况最好的一个
+mut_DRIFTING_name	漂移
+mut_DRIFTING_desc	沿移动方向的加速度提高，阻力大幅降低。按住任意能力激活键即可自由漂移
+mut_CANCER_name	癌变
+mut_CANCER_desc	选择一种细胞使其癌变。你的消耗上限会增加所选细胞基础消耗的 100 倍，基因组大小上限增加 80 Mbp，但会长出一个逐渐侵占身体的肿瘤。肿瘤由癌细胞与所选细胞组合成的组合细胞构成。一旦肿瘤的消耗超过你能负担的上限，你就会死亡
+mut_FREEZING_name	熵逆转
+mut_FREEZING_desc	会加热的细胞改为降温，反之亦然。冻结的负面效果不再影响你
+mut_REGEN_name	稳定再生
+mut_REGEN_desc	生物质再生速度降至 25%，但受伤不再延迟再生
+mut_PARASITISM_name	寄生
+mut_PARASITISM_desc	汲取效果大幅增强，但在安全区外无法再生生物质
+mut_SMALLER_name	微型细胞
+mut_SMALLER_desc	基础细胞半径减半
+mut_BIGGER_name	巨型细胞
+mut_BIGGER_desc	基础细胞半径和作用范围翻倍
+mut_ECHOLOCATION_name	回声定位
+mut_ECHOLOCATION_desc	让你能够探测视野范围外的墙壁、生物和细胞类型
+mut_RANDOM_COSTS_name	混沌消耗
+mut_RANDOM_COSTS_desc	随机重置所有细胞类型的基础生物质消耗。数值会在 0.25 至 100 之间按对数尺度均匀分布
+mut_STRAFING_name	平移
+mut_STRAFING_desc	不再转向，改为能够向任意方向移动
+mut_LAVA_WALLS_name	熔岩墙壁
+mut_LAVA_WALLS_desc	周围墙壁会变成熔岩，而你只会受到热量 1% 的伤害
+mut_OVERCHARGE_name	过载
+mut_OVERCHARGE_desc	细胞产生的电压变为三倍
+mut_EXPLODING_CORPSS_name	爆炸尸体
+mut_EXPLODING_CORPSS_desc	生物死亡时会爆炸，且爆炸伤害不再延迟你的再生
+mut_CREATURE_TAMER_name	生物驯化
+mut_CREATURE_TAMER_desc	允许你捕获附近生物质较低的生物，使其加入你的队伍。捕获的生物可从编辑菜单中召唤
+consumable_instructions	（右键激活）
+consumable_instructions_active	（退出编辑模式时激活）
+consumable_creature_name	生物
+consumable_creature_desc	一只被捕获的生物，会为你的队伍作战
+consumable_DIGR_name	掘进器
+consumable_DIGR_desc	摧毁大范围内的墙壁
+consumable_RPOT_name	再生剂
+consumable_RPOT_desc	重置再生延迟，并在短时间内提高再生速度
+consumable_ROLL_name	重随器
+consumable_ROLL_desc	重新随机附近的突变
+consumable_BRNZ_name	铜奖杯
+consumable_BRNZ_desc	提供大量经验
+consumable_SLVR_name	银奖杯
+consumable_SLVR_desc	提供大量经验
+consumable_GOLD_name	金奖杯
+consumable_GOLD_desc	提供大量经验
+tip_0	鱼也会翻滚
+tip_1	按 [{inspect_button}] 检视自己或其他生物
+tip_2	生命条的绿色部分代表所有细胞的总消耗
+tip_3	储存的生物质可用于重新长出缺失的细胞
+tip_4	牵引细胞的阻力较低
+tip_5	有时少即是多
+tip_6	若身体分裂，消耗与储存生物质之和最高的部分会成为主体
+tip_7	知识弥足珍贵，学习方能进步
+tip_8	编辑器侧边面板的快捷键标签页中列出了实用的编辑快捷键
+tip_9	身体的形状决定了移动方式
+tip_10	同一种细胞类型收集得越多，使用消耗就越低
