@@ -16,7 +16,7 @@ void expect(bool condition, const char* message) {
 
 int main() {
     try {
-        const zh::GlyphMap glyphs({U'A', U'中', U'文', U'🌏', U'，', U'（', U'字'});
+        const zh::GlyphMap glyphs({U'A', U'中', U'文', U'🌏', U'，', U'（', U'【', U'】', U'字'});
         std::vector<float> advances(glyphs.size(), 1.0f);
         advances[*glyphs.slot(U'文')] = 2.0f;
         const zh::LegacyGlyphTokens tokens(glyphs, advances);
@@ -74,6 +74,19 @@ int main() {
         expect(comma_position == 2 && encoded[comma_position - 1] != '\t' &&
                    opening_position != std::string::npos && encoded[opening_position + 2] != '\t',
                "soft-break points must not precede closing punctuation or follow opening punctuation");
+        expect(zh::encode_legacy_text("按【A】中", tokens, encoded, true),
+               "lenticular bracket text should encode");
+        const auto lbr = tokens.token(U'【');
+        const auto rbr = tokens.token(U'】');
+        const std::string lbr_bytes{static_cast<char>(0x80 + lbr->lead_row),
+                                    static_cast<char>(0xC0 + lbr->trail)};
+        const std::string rbr_bytes{static_cast<char>(0x80 + rbr->lead_row),
+                                    static_cast<char>(0xC0 + rbr->trail)};
+        const auto lbr_pos = encoded.find(lbr_bytes);
+        const auto rbr_pos = encoded.find(rbr_bytes);
+        expect(lbr_pos != std::string::npos && encoded[lbr_pos + 2] == 'A' &&
+                   rbr_pos != std::string::npos && encoded[rbr_pos - 1] != '\t',
+               "soft-break points must treat lenticular brackets as opening/closing punctuation");
         expect(zh::encode_legacy_text("Café", tokens, encoded) && encoded == "Cafe",
                "unmapped Latin accents should fall back to their ASCII base letters");
 

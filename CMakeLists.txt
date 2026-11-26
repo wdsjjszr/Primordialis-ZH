@@ -14,6 +14,7 @@ add_library(zh_runtime STATIC
   src/glyph_map.cpp
   src/legacy_glyph_tokens.cpp
   src/font_atlas.cpp
+  src/runtime_helpers.cpp
   src/stb_truetype_impl.cpp
   src/translation_table.cpp
 )
@@ -47,7 +48,8 @@ endif()
 
 if(BUILD_TESTING)
   foreach(test_name charset_test glyph_map_test legacy_glyph_tokens_test
-                     font_atlas_test translation_table_test game_text_model_test)
+                     font_atlas_test translation_table_test game_text_model_test
+                     runtime_helpers_test)
     add_executable(${test_name} tests/${test_name}.cpp)
     target_link_libraries(${test_name} PRIVATE zh_runtime)
     add_test(NAME ${test_name} COMMAND ${test_name})

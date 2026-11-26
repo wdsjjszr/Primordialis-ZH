@@ -4,6 +4,7 @@
 #include "font_atlas.hpp"
 #include "glyph_map.hpp"
 #include "legacy_glyph_tokens.hpp"
+#include "runtime_helpers.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -17,15 +18,38 @@
 
 int main(int argc, char** argv) {
     if (argc < 5) {
-        std::cerr << "Usage: font_probe <font.ttf> <size_px> [more_sizes ...] -- "
-                     "<translation.tsv> [more.tsv ...]\n";
+        std::cerr << "Usage: font_probe <font.ttf> [--scale <factor>] [--extra <chars.txt>] "
+                     "<size_px> [more_sizes ...] -- <translation.tsv> [more.tsv ...]\n";
         return 2;
     }
 
     try {
+        float font_scale = zh::default_font_scale;
+        std::vector<std::filesystem::path> extra_files;
         std::vector<float> font_sizes;
         int separator = 2;
         while (separator < argc && std::string_view(argv[separator]) != "--") {
+            const std::string_view arg(argv[separator]);
+            if (arg == "--scale") {
+                if (separator + 1 >= argc) {
+                    throw std::invalid_argument("--scale requires a numeric factor");
+                }
+                const auto parsed = zh::parse_font_scale(argv[separator + 1]);
+                if (!parsed.valid) {
+                    throw std::invalid_argument("font scale must be between 0.50 and 2.00");
+                }
+                font_scale = parsed.scale;
+                separator += 2;
+                continue;
+            }
+            if (arg == "--extra") {
+                if (separator + 1 >= argc) {
+                    throw std::invalid_argument("--extra requires a file path");
+                }
+                extra_files.emplace_back(argv[separator + 1]);
+                separator += 2;
+                continue;
+            }
             const float font_size = std::stof(argv[separator++]);
             if (font_size <= 0.0f) {
                 throw std::invalid_argument("font sizes must be positive");
@@ -49,8 +73,21 @@ int main(int argc, char** argv) {
         }
 
         auto translation_codepoints = zh::collect_codepoints(translation_files);
+        zh::append_keycode_name_codepoints(translation_codepoints);
         for (char32_t codepoint = 0x20; codepoint <= 0x7E; ++codepoint) {
             translation_codepoints.insert(codepoint);
+        }
+        for (const auto& extra_file : extra_files) {
+            std::ifstream extra_stream(extra_file, std::ios::binary);
+            if (!extra_stream) {
+                throw std::runtime_error("cannot open extra chars file: " + extra_file.string());
+            }
+            const std::string extra_bytes{
+                std::istreambuf_iterator<char>(extra_stream), std::istreambuf_iterator<char>()};
+            const auto appended = zh::append_extra_codepoints(extra_bytes, translation_codepoints);
+            if (!appended.valid_utf8) {
+                throw std::runtime_error("invalid UTF-8 in extra chars file: " + extra_file.string());
+            }
         }
         const zh::GlyphMap glyph_map(translation_codepoints);
         std::vector<char32_t> codepoints;
@@ -95,7 +132,7 @@ int main(int argc, char** argv) {
         std::vector<stbtt_pack_range> ranges(font_sizes.size());
         std::vector<unsigned int> oversampling(font_sizes.size());
         for (std::size_t i = 0; i < font_sizes.size(); ++i) {
-            ranges[i].font_size = font_sizes[i] * 1.10f;
+            ranges[i].font_size = font_sizes[i] * font_scale;
             ranges[i].array_of_unicode_codepoints = reinterpret_cast<int*>(codepoints.data());
             ranges[i].num_chars = static_cast<int>(codepoints.size());
             ranges[i].chardata_for_range = packed[i].data();

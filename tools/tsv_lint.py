@@ -10,7 +10,7 @@ from pathlib import Path
 
 PLACEHOLDER = re.compile(r"%(?:\d+\$)?[-+#0 ]*(?:\d+|\*)?(?:\.(?:\d+|\*))?[diuoxXfFeEgGaAcsp](?![A-Za-z])|\{[A-Za-z_][A-Za-z0-9_]*\}")
 CJK = re.compile(r"[\u3400-\u9fff\uf900-\ufaff]")
-RISKY_WRAP = re.compile(r"(?<![\\])(?:\([^\n)]*\)|\d+\.\d+|\[[^\n]]*\])")
+RISKY_WRAP = re.compile(r"(?<![\\])(?:\([^\n)]*\)|\d+\.\d+|\[[^\n\]]*\])")
 
 
 def load(path: Path) -> dict[str, list[str]]:

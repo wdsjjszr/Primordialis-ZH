@@ -10,12 +10,12 @@
 #include "font_atlas.hpp"
 #include "glyph_map.hpp"
 #include "legacy_glyph_tokens.hpp"
+#include "runtime_helpers.hpp"
 #include "translation_table.hpp"
 
 #include <algorithm>
 #include <array>
 #include <cmath>
-#include <cctype>
 #include <cstdio>
 #include <cstring>
 #include <filesystem>
@@ -25,6 +25,7 @@
 #include <set>
 #include <stdexcept>
 #include <string_view>
+#include <type_traits>
 #include <vector>
 
 #ifndef PZH_VERSION
@@ -44,17 +45,24 @@ using InitFontsFn = void (*)(void*, char*, float*, int);
 using LoadTranslationsFn = void (*)(char*);
 using DrawTextFn = void (*)(char*, float, float, P::real_4*, P::real_2, P::font_info*, P::text_params*);
 using GetTextSizeFn = P::real_2 (*)(char*, P::font_info*, P::text_params*);
+using GetKeycodeNameFn = void (*)(int, char*, int);
 
 constexpr int atlas_width = 8192;
 constexpr int atlas_height = 4096;
 constexpr GLint atlas_internal_format_r8 = 0x8229;
-constexpr std::size_t draw_table_prefix = 128;
-constexpr std::size_t draw_table_slots = 2048;
+
+// Verified beta.7 (Steam build 26719698) binary fingerprints:
+//   primordialis_avx.exe (and identical primordialis.exe): TimeDateStamp=0xFC279CAB, SizeOfImage=0x00232000
+//   primordialis_sse3.exe:                                 TimeDateStamp=0x5B974F2B, SizeOfImage=0x00234000
+constexpr DWORD beta7_avx_timestamp = 0xFC279CAB;
+constexpr DWORD beta7_avx_image_size = 0x00232000;
+constexpr DWORD beta7_sse3_timestamp = 0x5B974F2B;
+constexpr DWORD beta7_sse3_image_size = 0x00234000;
 
 struct RuntimeFont {
     float size = 0.0f;
     P::stbtt_packedchar* game_char_data = nullptr;
-    std::array<P::stbtt_packedchar, draw_table_prefix + draw_table_slots> draw_table{};
+    std::array<P::stbtt_packedchar, zh::draw_table_prefix + zh::draw_table_slots> draw_table{};
     std::unique_ptr<zh::LegacyGlyphTokens> tokens;
 };
 
@@ -71,8 +79,10 @@ InitFontsFn original_init_fonts = nullptr;
 LoadTranslationsFn original_load_translations = nullptr;
 DrawTextFn original_draw_text = nullptr;
 GetTextSizeFn original_get_text_size = nullptr;
+GetKeycodeNameFn original_get_keycode_name = nullptr;
 volatile LONG hooks_ready = 0;
 volatile LONG fallback_logged = 0;
+bool experimental_unverified_build = false;
 SRWLOCK font_bridge_lock = SRWLOCK_INIT;
 SRWLOCK log_lock = SRWLOCK_INIT;
 
@@ -185,35 +195,74 @@ std::string GetGamePath(const std::filesystem::path& path) {
     return result;
 }
 
-std::filesystem::path GetTranslationTablePath() {
-    const auto edition_path = module_path / L"translations" / L"edition.txt";
-    std::ifstream edition_file(edition_path, std::ios::binary);
-    std::string edition = "standard";
-    if (edition_file) {
-        std::getline(edition_file, edition);
-        if (edition.starts_with("\xEF\xBB\xBF")) {
-            edition.erase(0, 3);
+std::filesystem::path FindConfigFile(const wchar_t* profile_filename,
+                                     const std::filesystem::path& mod_relative_path) {
+    if (!module_path.empty()) {
+        const auto parent = module_path.parent_path();
+        if (!parent.empty() && _wcsicmp(parent.filename().c_str(), L"mods") == 0) {
+            const auto profile_config = parent.parent_path() / L"config" / L"PrimordialisZH" / profile_filename;
+            std::error_code ec;
+            if (std::filesystem::is_regular_file(profile_config, ec)) {
+                return profile_config;
+            }
         }
-        while (!edition.empty() && std::isspace(static_cast<unsigned char>(edition.back()))) {
-            edition.pop_back();
+        const auto mod_file = module_path / mod_relative_path;
+        std::error_code ec;
+        if (std::filesystem::is_regular_file(mod_file, ec)) {
+            return mod_file;
         }
-        const auto first = std::find_if_not(edition.begin(), edition.end(), [](unsigned char value) {
-            return std::isspace(value) != 0;
-        });
-        edition.erase(edition.begin(), first);
-        std::transform(edition.begin(), edition.end(), edition.begin(), [](unsigned char value) {
-            return static_cast<char>(std::tolower(value));
-        });
     }
+    return {};
+}
 
-    if (edition == "standard") {
-        return module_path / L"translations" / L"translations_zh_CN.tsv";
+std::string ReadSmallTextFile(const std::filesystem::path& path) {
+    std::ifstream stream(path, std::ios::binary);
+    if (!stream) {
+        return {};
     }
-    if (edition == "detailed") {
-        return module_path / L"translations" / L"translations_zh_CN_detailed.tsv";
+    return std::string{std::istreambuf_iterator<char>(stream), std::istreambuf_iterator<char>()};
+}
+
+zh::TranslationEdition GetSelectedEdition() {
+    const auto edition_path = FindConfigFile(L"edition.txt", std::filesystem::path(L"translations") / L"edition.txt");
+    if (edition_path.empty()) {
+        return zh::TranslationEdition::Standard;
     }
-    WriteLog("unrecognized edition.txt value; using standard translations\r\n");
-    return module_path / L"translations" / L"translations_zh_CN.tsv";
+    const auto parsed = zh::parse_edition(ReadSmallTextFile(edition_path));
+    if (!parsed.recognized) {
+        WriteLog("unrecognized edition.txt value; using standard translations\r\n");
+    }
+    return parsed.edition;
+}
+
+float GetConfiguredFontScale() {
+    const auto scale_path = FindConfigFile(L"font_scale.txt", std::filesystem::path(L"fonts") / L"font_scale.txt");
+    if (scale_path.empty()) {
+        return zh::default_font_scale;
+    }
+    const auto parsed = zh::parse_font_scale(ReadSmallTextFile(scale_path));
+    if (!parsed.valid) {
+        WriteLog("invalid font_scale.txt value; using default scale 1.10\r\n");
+        return zh::default_font_scale;
+    }
+    char details[96]{};
+    std::snprintf(details, sizeof(details), "using configured font_scale=%.3f\r\n", parsed.scale);
+    WriteLog(details);
+    return parsed.scale;
+}
+
+bool IsExperimentalBuildOverrideEnabled() {
+    char env_value[32]{};
+    const DWORD env_len = GetEnvironmentVariableA("PRIMORDIALIS_ZH_EXPERIMENTAL_BUILD", env_value,
+                                                  static_cast<DWORD>(sizeof(env_value)));
+    if (env_len > 0 && env_len < sizeof(env_value) && zh::parse_bool_flag(env_value)) {
+        return true;
+    }
+    const auto flag_path = FindConfigFile(L"allow_unverified_build.txt", L"allow_unverified_build.txt");
+    if (!flag_path.empty() && zh::parse_bool_flag(ReadSmallTextFile(flag_path))) {
+        return true;
+    }
+    return false;
 }
 
 std::filesystem::path GamePathFromAnsi(const char* path) {
@@ -266,24 +315,8 @@ bool IsSupportedGameBuild() {
     }
     const auto timestamp = nt->FileHeader.TimeDateStamp;
     const auto image_size = nt->OptionalHeader.SizeOfImage;
-    return (timestamp == 0xFC279CAB && image_size == 0x00232000) ||
-           (timestamp == 0x5B974F2B && image_size == 0x00234000);
-}
-
-std::string MakeAsciiFallback(std::string_view input) {
-    std::string result;
-    result.reserve(input.size());
-    std::size_t offset = 0;
-    while (offset < input.size()) {
-        char32_t codepoint = 0;
-        if (zh::try_decode_next(input, offset, codepoint)) {
-            result.push_back(codepoint < 0x80 ? static_cast<char>(codepoint) : '?');
-        } else {
-            result.push_back('?');
-            ++offset;
-        }
-    }
-    return result;
+    return (timestamp == beta7_avx_timestamp && image_size == beta7_avx_image_size) ||
+           (timestamp == beta7_sse3_timestamp && image_size == beta7_sse3_image_size);
 }
 
 bool PrepareLegacyCall(P::font_info* font, const char* text, P::font_info& call_font,
@@ -303,9 +336,82 @@ bool PrepareLegacyCall(P::font_info* font, const char* text, P::font_info& call_
     }
 
     call_font = *font;
-    call_font.char_data = runtime_font.draw_table.data() + draw_table_prefix;
+    call_font.char_data = runtime_font.draw_table.data() + zh::draw_table_prefix;
     call_text = encoded_text.c_str();
     return true;
+}
+
+void RunExperimentalTextSizeSelfTest(const P::font_info& base_font,
+                                     const FontBridge& candidate_bridge) {
+    if (original_get_text_size == nullptr) {
+        throw std::runtime_error("experimental self-test requires original get_text_size");
+    }
+    const auto& runtime_font = candidate_bridge.fonts[0];
+    const float ascii_advance = runtime_font.draw_table[zh::draw_table_prefix + 'A'].xadvance;
+    if (!std::isfinite(ascii_advance) || ascii_advance <= 0.0f) {
+        throw std::runtime_error("experimental self-test found invalid ASCII advance");
+    }
+
+    std::optional<zh::LegacyGlyphToken> sample_token;
+    for (std::size_t slot = 0; slot < candidate_bridge.glyph_map.size(); ++slot) {
+        const auto cp = *candidate_bridge.glyph_map.codepoint(static_cast<std::uint16_t>(slot));
+        if (cp < 0x80) {
+            continue;
+        }
+        const auto tok = runtime_font.tokens->token(cp);
+        if (tok && runtime_font.draw_table[tok->lead_row].xadvance > 0.0f) {
+            sample_token = tok;
+            break;
+        }
+    }
+    if (!sample_token) {
+        return;
+    }
+
+    P::font_info test_font = base_font;
+    test_font.char_data = const_cast<P::stbtt_packedchar*>(
+        runtime_font.draw_table.data() + zh::draw_table_prefix);
+    P::text_params nowrap{};
+    nowrap.scale = 1.0f;
+    char ascii_text[2]{'A', '\0'};
+    const P::real_2 ascii_size = original_get_text_size(ascii_text, &test_font, &nowrap);
+    if (!std::isfinite(ascii_size.x) || ascii_size.x <= 0.0f) {
+        throw std::runtime_error("experimental self-test: get_text_size returned invalid ASCII width");
+    }
+
+    char token_text[3]{
+        static_cast<char>(0x80 + sample_token->lead_row),
+        static_cast<char>(0xC0 + sample_token->trail),
+        '\0',
+    };
+    const float token_advance = runtime_font.draw_table[sample_token->lead_row].xadvance;
+    const float expected_width = ascii_size.x * (token_advance / ascii_advance);
+    const float tolerance = std::max(0.002f, expected_width * 0.05f);
+
+    const P::real_2 nowrap_size = original_get_text_size(token_text, &test_font, &nowrap);
+    if (!std::isfinite(nowrap_size.x) || std::abs(nowrap_size.x - expected_width) > tolerance) {
+        throw std::runtime_error("experimental self-test: non-wrap get_text_size width mismatch");
+    }
+
+    P::text_params wide_wrap{};
+    wide_wrap.scale = 1.0f;
+    wide_wrap.wrap_width = 100.0f;
+    const P::real_2 wrap_size = original_get_text_size(token_text, &test_font, &wide_wrap);
+    if (!std::isfinite(wrap_size.x) || std::abs(wrap_size.x - nowrap_size.x) > tolerance) {
+        throw std::runtime_error("experimental self-test: wrap get_text_size width mismatch");
+    }
+
+    char pair_text[6]{
+        token_text[0], token_text[1], '\t', token_text[0], token_text[1], '\0',
+    };
+    P::text_params tight_wrap{};
+    tight_wrap.scale = 1.0f;
+    tight_wrap.wrap_width = nowrap_size.x * 1.5f;
+    const P::real_2 wrapped_size = original_get_text_size(pair_text, &test_font, &tight_wrap);
+    if (!std::isfinite(wrapped_size.y) || wrapped_size.y <= nowrap_size.y * 1.2f) {
+        throw std::runtime_error("experimental self-test: soft-break wrap height did not increase");
+    }
+    WriteLog("experimental get_text_size self-test passed\r\n");
 }
 
 void InitializeFontBridge(void* fonts, char* font_data, float* sizes, int count) {
@@ -322,19 +428,35 @@ void InitializeFontBridge(void* fonts, char* font_data, float* sizes, int count)
         translation_paths.push_back(detailed_path);
     }
     auto codepoints = zh::collect_codepoints(translation_paths);
+    zh::append_keycode_name_codepoints(codepoints);
     for (char32_t codepoint = 0x20; codepoint <= 0x7E; ++codepoint) {
         codepoints.insert(codepoint);
+    }
+    const auto extra_chars_path = FindConfigFile(
+        L"extra_chars.txt", std::filesystem::path(L"translations") / L"extra_chars.txt");
+    if (!extra_chars_path.empty()) {
+        const auto extra_bytes = ReadSmallTextFile(extra_chars_path);
+        const auto extra_result = zh::append_extra_codepoints(extra_bytes, codepoints);
+        char extra_msg[160]{};
+        std::snprintf(extra_msg, sizeof(extra_msg),
+                      "extra_chars.txt loaded: added=%u skipped_capacity=%u valid_utf8=%s\r\n",
+                      static_cast<unsigned int>(extra_result.added),
+                      static_cast<unsigned int>(extra_result.skipped_capacity),
+                      extra_result.valid_utf8 ? "yes" : "no");
+        WriteLog(extra_msg);
     }
     auto next_bridge = std::make_unique<FontBridge>(codepoints);
 
     std::ifstream font_file(font_path, std::ios::binary);
     if (!font_file) {
-            throw std::runtime_error("cannot open Source Han Sans Semibold font");
+        throw std::runtime_error("cannot open Source Han Sans Semibold font");
     }
     const std::vector<unsigned char> font_bytes{
         std::istreambuf_iterator<char>(font_file), std::istreambuf_iterator<char>()};
     static_assert(sizeof(int) == sizeof(char32_t));
     static_assert(sizeof(P::stbtt_packedchar) == sizeof(stbtt_packedchar));
+    static_assert(std::is_trivially_copyable_v<P::stbtt_packedchar> &&
+                  std::is_trivially_copyable_v<stbtt_packedchar>);
     static_assert(sizeof(P::font_info) == 184);
 
     std::vector<int> packed_codepoints;
@@ -357,12 +479,13 @@ void InitializeFontBridge(void* fonts, char* font_data, float* sizes, int count)
             WriteLog(missing);
         }
     }
+    const float font_scale = GetConfiguredFontScale();
     std::vector<std::vector<stbtt_packedchar>> packed_chars(
         4, std::vector<stbtt_packedchar>(packed_codepoints.size()));
     std::array<stbtt_pack_range, 4> ranges{};
     const std::array<unsigned int, 4> oversampling{2, 2, 1, 1};
     for (std::size_t i = 0; i < ranges.size(); ++i) {
-        ranges[i].font_size = sizes[i] * 1.10f;
+        ranges[i].font_size = sizes[i] * font_scale;
         ranges[i].array_of_unicode_codepoints = packed_codepoints.data();
         ranges[i].num_chars = static_cast<int>(packed_codepoints.size());
         ranges[i].chardata_for_range = packed_chars[i].data();
@@ -388,55 +511,30 @@ void InitializeFontBridge(void* fonts, char* font_data, float* sizes, int count)
     }
 
     auto* game_fonts = static_cast<P::font_info*>(fonts);
-    std::array<std::vector<P::stbtt_packedchar>, 4> converted_chars;
-    std::array<std::vector<P::stbtt_packedchar>, 4> game_char_tables;
+    std::array<std::array<P::stbtt_packedchar, zh::game_char_table_slots>, 4> game_char_tables{};
     for (std::size_t font_index = 0; font_index < 4; ++font_index) {
         auto& game_font = game_fonts[font_index];
         if (game_font.char_data == nullptr || game_font.texture == 0) {
             throw std::runtime_error("game font initialization returned an empty atlas record");
         }
-        converted_chars[font_index].resize(zh::GlyphMap::capacity);
-        game_char_tables[font_index].resize(1024);
         std::vector<float> advances(next_bridge->glyph_map.size());
         for (std::size_t slot = 0; slot < next_bridge->glyph_map.size(); ++slot) {
-            const auto& packed = packed_chars[font_index][slot];
-            converted_chars[font_index][slot] = P::stbtt_packedchar{
-                static_cast<unsigned short>(packed.x0 / 2), static_cast<unsigned short>(packed.y0 / 2),
-                static_cast<unsigned short>(packed.x1 / 2), static_cast<unsigned short>(packed.y1 / 2),
-                packed.xoff, packed.yoff,
-                packed.xadvance, packed.xoff2, packed.yoff2};
-            advances[slot] = packed.xadvance;
-            const auto codepoint = *next_bridge->glyph_map.codepoint(static_cast<std::uint16_t>(slot));
-            if (codepoint < 0x80) {
-                game_char_tables[font_index][static_cast<std::size_t>(codepoint)] =
-                    converted_chars[font_index][slot];
-            }
+            advances[slot] = packed_chars[font_index][slot].xadvance;
         }
         next_bridge->fonts[font_index].size = sizes[font_index];
         next_bridge->fonts[font_index].game_char_data = game_font.char_data;
         next_bridge->fonts[font_index].tokens = std::make_unique<zh::LegacyGlyphTokens>(
             next_bridge->glyph_map, advances);
-        auto& draw_table = next_bridge->fonts[font_index].draw_table;
-        std::copy_n(game_font.char_data, draw_table_prefix,
-                    draw_table.begin() + draw_table_prefix);
-        for (std::size_t slot = 0; slot < next_bridge->glyph_map.size(); ++slot) {
-            const auto codepoint = *next_bridge->glyph_map.codepoint(static_cast<std::uint16_t>(slot));
-            if (codepoint < 0x80) {
-                continue;
-            }
-            const auto token = next_bridge->fonts[font_index].tokens->token(codepoint);
-            if (token) {
-                draw_table[draw_table_prefix + token->token_slot] = converted_chars[font_index][slot];
-            }
-        }
-        for (std::uint8_t trail = 1; trail <= zh::LegacyGlyphTokens::max_glyphs_per_row; ++trail) {
-            draw_table[draw_table_prefix - 64 + trail].xadvance = 0.0f;
-        }
-        draw_table[draw_table_prefix + '\t'].xadvance = 0.0f;
-        const auto& lead_advances = next_bridge->fonts[font_index].tokens->lead_advances();
-        for (std::size_t row = 0; row < lead_advances.size(); ++row) {
-            draw_table[zh::LegacyGlyphTokens::first_lead_row + row].xadvance = lead_advances[row];
-        }
+        const auto built = zh::build_draw_tables(
+            next_bridge->glyph_map, packed_chars[font_index], *next_bridge->fonts[font_index].tokens);
+        std::memcpy(game_char_tables[font_index].data(), built.game_char_table.data(),
+                    sizeof(game_char_tables[font_index]));
+        std::memcpy(next_bridge->fonts[font_index].draw_table.data(), built.draw_table.data(),
+                    sizeof(next_bridge->fonts[font_index].draw_table));
+    }
+
+    if (experimental_unverified_build) {
+        RunExperimentalTextSizeSelfTest(game_fonts[0], *next_bridge);
     }
 
     std::array<unsigned int, 4> uploaded_textures{};
@@ -561,11 +659,25 @@ void OnLoadTranslations(char* path) {
         return;
     }
 
-    std::filesystem::path translation_path;
+    std::vector<std::filesystem::path> overlay_paths;
     try {
-        translation_path = GetTranslationTablePath();
-        if (!std::filesystem::is_regular_file(translation_path)) {
-            throw std::runtime_error("selected Chinese TSV is missing");
+        const auto standard_path = module_path / L"translations" / L"translations_zh_CN.tsv";
+        const auto detailed_path = module_path / L"translations" / L"translations_zh_CN_detailed.tsv";
+        const auto edition = GetSelectedEdition();
+        if (edition == zh::TranslationEdition::Detailed &&
+            std::filesystem::is_regular_file(detailed_path)) {
+            if (std::filesystem::is_regular_file(standard_path)) {
+                overlay_paths.push_back(standard_path);
+            }
+            overlay_paths.push_back(detailed_path);
+        } else {
+            if (edition == zh::TranslationEdition::Detailed) {
+                WriteLog("detailed TSV is missing; falling back to standard translations\r\n");
+            }
+            if (!std::filesystem::is_regular_file(standard_path)) {
+                throw std::runtime_error("selected Chinese TSV is missing");
+            }
+            overlay_paths.push_back(standard_path);
         }
     } catch (const std::exception& error) {
         WriteLog("Chinese translation load failed; using game path: ");
@@ -573,14 +685,17 @@ void OnLoadTranslations(char* path) {
         WriteLog("\r\n");
         original_load_translations(path);
         return;
+    } catch (...) {
+        WriteLog("Chinese translation load failed because of an unknown error; using game path\r\n");
+        original_load_translations(path);
+        return;
     }
     std::string merged_path_string;
     bool merge_succeeded = false;
     try {
         const auto english_path = GamePathFromAnsi(path);
-        if (!std::filesystem::is_regular_file(english_path) ||
-            !std::filesystem::is_regular_file(translation_path)) {
-            throw std::runtime_error("English or Chinese translation source is unavailable");
+        if (!std::filesystem::is_regular_file(english_path)) {
+            throw std::runtime_error("English translation source is unavailable");
         }
         std::filesystem::path merged_path = module_path / L"translations" / L"merged_runtime.tsv";
         try {
@@ -595,15 +710,25 @@ void OnLoadTranslations(char* path) {
         auto temporary_path = merged_path;
         temporary_path += L".tmp";
         std::ifstream english_file(english_path, std::ios::binary);
-        std::ifstream localized_file(translation_path, std::ios::binary);
-        if (!english_file || !localized_file) {
-            throw std::runtime_error("translation source could not be opened");
+        if (!english_file) {
+            throw std::runtime_error("English translation source could not be opened");
+        }
+        std::vector<std::ifstream> overlay_streams;
+        overlay_streams.reserve(overlay_paths.size());
+        std::vector<std::istream*> overlay_ptrs;
+        overlay_ptrs.reserve(overlay_paths.size());
+        for (const auto& overlay_path : overlay_paths) {
+            overlay_streams.emplace_back(overlay_path, std::ios::binary);
+            if (!overlay_streams.back()) {
+                throw std::runtime_error("translation source could not be opened");
+            }
+            overlay_ptrs.push_back(&overlay_streams.back());
         }
         std::ofstream merged_file(temporary_path, std::ios::binary | std::ios::trunc);
         if (!merged_file) {
             throw std::runtime_error("translation output could not be opened");
         }
-        zh::merge_translation_tables(english_file, localized_file, merged_file);
+        zh::merge_translation_tables(english_file, overlay_ptrs, merged_file);
         merged_file.flush();
         merged_file.close();
         if (!merged_file || !MoveFileExW(temporary_path.c_str(), merged_path.c_str(),
@@ -647,7 +772,7 @@ void OnDrawText(char* text, float x, float y, P::real_4* color, P::real_2 size,
         original_draw_text(const_cast<char*>(call_text), x, y, color, size, &call_font, params);
     } else if (HasHighBytes(text)) {
         try {
-            auto fallback = MakeAsciiFallback(text);
+            auto fallback = zh::make_ascii_fallback(text);
             original_draw_text(fallback.data(), x, y, color, size, font, params);
         } catch (...) {
             original_draw_text(text, x, y, color, size, font, params);
@@ -678,7 +803,7 @@ P::real_2 OnGetTextSize(char* text, P::font_info* font, P::text_params* params) 
             WriteLog("Unicode fallback used because font bridge is unavailable or text contains an unmapped codepoint\r\n");
         }
         try {
-            auto fallback = MakeAsciiFallback(text);
+            auto fallback = zh::make_ascii_fallback(text);
             const auto result = original_get_text_size(fallback.data(), font, params);
             return result;
         } catch (...) {
@@ -687,6 +812,29 @@ P::real_2 OnGetTextSize(char* text, P::font_info* font, P::text_params* params) 
     }
     const auto result = original_get_text_size(text, font, params);
     return result;
+}
+
+void OnGetKeycodeName(int keycode, char* buffer, int max_len) {
+    original_get_keycode_name(keycode, buffer, max_len);
+    if (buffer == nullptr || max_len <= 1 ||
+        InterlockedCompareExchange(&hooks_ready, 0, 0) == 0) {
+        return;
+    }
+    try {
+        SharedBridgeLock bridge_lock(&font_bridge_lock);
+        if (font_bridge == nullptr) {
+            return;
+        }
+        const std::size_t current_len = strnlen(buffer, static_cast<std::size_t>(max_len));
+        const std::string_view original(buffer, current_len);
+        const std::string_view localized = zh::localize_keycode_name(original, keycode < 0);
+        if (localized.empty() || localized.size() >= static_cast<std::size_t>(max_len)) {
+            return;
+        }
+        std::memcpy(buffer, localized.data(), localized.size());
+        buffer[localized.size()] = '\0';
+    } catch (...) {
+    }
 }
 
 }
@@ -701,6 +849,9 @@ void Initialise(NucleusPrefix* api, const char* path, const char*) {
         WriteLog(error.what());
         WriteLog("\r\n");
         return;
+    } catch (...) {
+        WriteLog("cannot locate mod files because of an unknown error\r\n");
+        return;
     }
     StartLogSession();
     WriteLog("Initialise reached\r\n");
@@ -709,26 +860,40 @@ void Initialise(NucleusPrefix* api, const char* path, const char*) {
         WriteLog("Nucleus symbol or hook API unavailable\r\n");
         return;
     }
-    if (!IsSupportedGameBuild()) {
-        WriteLog("unsupported game build; font bridge hooks were not installed\r\n");
-        return;
-    }
 
-    const auto* dos = reinterpret_cast<const IMAGE_DOS_HEADER*>(GetModuleHandleW(nullptr));
-    const auto* nt = reinterpret_cast<const IMAGE_NT_HEADERS64*>(
-        reinterpret_cast<const unsigned char*>(dos) + dos->e_lfanew);
-    const bool avx = nt->FileHeader.TimeDateStamp == 0xFC279CAB;
-    const DWORD_PTR image_base = reinterpret_cast<DWORD_PTR>(GetModuleHandleW(nullptr));
-    const std::array<std::pair<const char*, DWORD_PTR>, 4> expected_symbols{{
-        {"init_fonts", avx ? 0x414F0 : 0x42690},
-        {"load_translations", avx ? 0x69BD0 : 0x69D30},
-        {"draw_text", avx ? 0x4A010 : 0x4ADC0},
-        {"get_text_size", avx ? 0x49D30 : 0x4AA60},
-    }};
-    for (const auto& [name, rva] : expected_symbols) {
-        if (reinterpret_cast<DWORD_PTR>(api->ResolveSymbol(name)) != image_base + rva) {
-            WriteLog("game symbol address mismatch; hooks were not installed\r\n");
+    const bool supported_build = IsSupportedGameBuild();
+    if (!supported_build) {
+        if (!IsExperimentalBuildOverrideEnabled()) {
+            WriteLog("unsupported game build; font bridge hooks were not installed\r\n");
             return;
+        }
+        experimental_unverified_build = true;
+        WriteLog("experimental unverified build override active; verifying required symbols\r\n");
+        for (const char* name : {"init_fonts", "load_translations", "draw_text", "get_text_size"}) {
+            if (api->ResolveSymbol(name) == nullptr) {
+                WriteLog("experimental build missing required symbol; hooks were not installed\r\n");
+                return;
+            }
+        }
+    } else {
+        experimental_unverified_build = false;
+        const auto* dos = reinterpret_cast<const IMAGE_DOS_HEADER*>(GetModuleHandleW(nullptr));
+        const auto* nt = reinterpret_cast<const IMAGE_NT_HEADERS64*>(
+            reinterpret_cast<const unsigned char*>(dos) + dos->e_lfanew);
+        const bool avx = nt->FileHeader.TimeDateStamp == beta7_avx_timestamp;
+        const DWORD_PTR image_base = reinterpret_cast<DWORD_PTR>(GetModuleHandleW(nullptr));
+        const std::array<std::pair<const char*, DWORD_PTR>, 5> expected_symbols{{
+            {"init_fonts", avx ? 0x414F0 : 0x42690},
+            {"load_translations", avx ? 0x69BD0 : 0x69D30},
+            {"draw_text", avx ? 0x4A010 : 0x4ADC0},
+            {"get_text_size", avx ? 0x49D30 : 0x4AA60},
+            {"get_keycode_name", avx ? 0x5B0D0 : 0x5C1E0},
+        }};
+        for (const auto& [name, rva] : expected_symbols) {
+            if (reinterpret_cast<DWORD_PTR>(api->ResolveSymbol(name)) != image_base + rva) {
+                WriteLog("game symbol address mismatch; hooks were not installed\r\n");
+                return;
+            }
         }
     }
 
@@ -751,6 +916,13 @@ void Initialise(NucleusPrefix* api, const char* path, const char*) {
         api->CreateHook("get_text_size", reinterpret_cast<void*>(&OnGetTextSize)));
     WriteLog(original_get_text_size == nullptr ? "get_text_size hook failed\r\n"
                                                : "get_text_size hook installed\r\n");
+
+    if (api->ResolveSymbol("get_keycode_name") != nullptr) {
+        original_get_keycode_name = reinterpret_cast<GetKeycodeNameFn>(
+            api->CreateHook("get_keycode_name", reinterpret_cast<void*>(&OnGetKeycodeName)));
+        WriteLog(original_get_keycode_name == nullptr ? "get_keycode_name hook failed (optional)\r\n"
+                                                      : "get_keycode_name hook installed\r\n");
+    }
 
     if (original_init_fonts == nullptr || original_load_translations == nullptr ||
         original_draw_text == nullptr || original_get_text_size == nullptr) {

@@ -164,11 +164,11 @@ bool encode_legacy_text(std::string_view utf8, const LegacyGlyphTokens& tokens,
         encoded.push_back(static_cast<char>(0x80 + token->lead_row));
         encoded.push_back(static_cast<char>(0xC0 + token->trail));
         const auto current_is_opening = [](char32_t value) {
-            constexpr std::u32string_view opening = U"（《「『“‘";
+            constexpr std::u32string_view opening = U"（《「『“‘【";
             return opening.find(value) != std::u32string_view::npos;
         };
         const auto next_is_closing = [](char32_t value) {
-            constexpr std::u32string_view closing = U"，。、；：！？）》」』”’…—";
+            constexpr std::u32string_view closing = U"，。、；：！？）》」』”’…—】";
             return closing.find(value) != std::u32string_view::npos;
         };
         char32_t next_codepoint = 0;

@@ -1,11 +1,63 @@
+# 构建与临时目录
 /build/
+/out/
+/cmake-build-*/
 /temp/
-*.exe
-*.dll
-*.zip
-*.pdb
-*.log
-!package/PrimordialisZH.dll
 CMakeFiles/
 CMakeCache.txt
 Testing/
+cmake_install.cmake
+CTestTestfile.cmake
+DartConfiguration.tcl
+compile_commands.json
+Makefile
+*.ninja
+.ninja_*
+
+# 编译产物与二进制包
+*.exe
+*.dll
+*.disabled
+*.zip
+*.pdb
+*.o
+*.obj
+*.a
+*.lib
+*.exp
+*.ilk
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 打包阶段自动复制到 package/ 的生成产物（仅跟踪模板元数据与脚本）
+/package/PrimordialisZH.dll
+/package/CHANGELOG.md
+/package/fonts/
+/package/translations/
+
+# 可变字体源文件（仅重制静态字重时本地使用）
+/fonts/SourceHanSansSC-VF.ttf
+
+# 运行时生成文件与本地覆盖配置
+*.log
+merged_runtime.tsv
+font_scale.txt
+extra_chars.txt
+allow_unverified_build.txt
+/config/
+
+# 本地开发过程记录与审阅文档（仓库仅保留 docs/ARCHITECTURE.md）
+/docs/*
+!/docs/ARCHITECTURE.md
+
+# 编辑器与系统文件
+/.vs/
+/.vscode/
+/.idea/
+/.clangd/
+/.cache/
+Thumbs.db
+Desktop.ini
+.DS_Store

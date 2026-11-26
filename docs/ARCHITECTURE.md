@@ -19,9 +19,15 @@ UTF-8 汉字之间会插入零 advance 的软换行点；遇到中文行首禁�
 
 ## 字体图集
 
-四个字号共享一张 `8192×4096` 的 R8 纹理，像素数据每 texel 1 字节，占用 32 MiB。字号按 1.10 倍烘焙；最小两档使用 2×2 过采样，其余字号使用 1×1。游戏固定的 UV 比例要求图集矩形偶数对齐，重排时同步扩大 quad 的边缘，保持 UV 与绘制尺寸一致。
+四个字号共享一张 `8192×4096` 的 R8 纹理，像素数据每 texel 1 字节，占用 32 MiB。字号默认按 `1.10` 倍烘焙（可通过 `config/PrimordialisZH/font_scale.txt` 或 `fonts/font_scale.txt` 在 `0.50`–`2.00` 之间覆盖）；最小两档使用 2×2 过采样，其余字号使用 1×1。游戏固定的 UV 比例要求图集矩形偶数对齐，重排时同步扩大 quad 的边缘，保持 UV 与绘制尺寸一致。
 
-图集字符集由标准版译文与详细版现有字符并集、可打印 ASCII 组成。标准版的当前来源为游戏目录 `translations_zh_CN_new.tsv`；详细版译文暂缓更新。
+图集字符集由标准版译文、可选详细版译文、键位名称汉化表、可选 `extra_chars.txt`（`config/PrimordialisZH/extra_chars.txt` 或 `translations/extra_chars.txt`，按剩余非 ASCII 容量安全截断）以及可打印 ASCII 组成。标准版的当前来源为游戏目录 `translations_zh_CN_new.tsv`；详细版译文暂缓更新，运行时如选择 `detailed` 会按 `英文 ← 标准版 ← 详细版` 叠层合并。可选 hook `get_keycode_name` 用于将游戏内硬编码的键位名称（用于控制设置页及提示占位符）本地化为中文，仅在字体桥接启用时生效。
+
+## 配置与版本闸门
+
+配置读取优先检查 profile 下的 `config/PrimordialisZH/`，避免 mod manager 更新时覆盖用户设置，未找到时回退到模组目录内对应路径（`translations/edition.txt`、`fonts/font_scale.txt`、`translations/extra_chars.txt`、`allow_unverified_build.txt`）。
+
+默认版本闸门为 fail-closed，只对已验证的 beta.7 AVX/SSE3 build 及预期符号 RVA 安装 hooks。仅在显式开启实验开关（`allow_unverified_build.txt` 或环境变量 `PRIMORDIALIS_ZH_EXPERIMENTAL_BUILD=1`）时，允许未验证 build 尝试解析符号，并在上传纹理前调用原 `get_text_size` 做单字形测宽与 `\t` 软换行自检；自检不通过立即恢复原字体。游戏更新后可运行 `tools/verify_game_build.py` 批量核对新二进制的假设。
 
 ## 加载器 ABI 与兼容边界
 

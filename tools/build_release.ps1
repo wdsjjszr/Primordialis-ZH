@@ -2,23 +2,26 @@
 param(
     [string]$Compiler = (Get-Command g++ -ErrorAction Stop).Source,
     [string]$Python = (Get-Command python -ErrorAction Stop).Source,
-    [string]$EnglishTsv = 'E:/Game/steamapps/common/Primordialis/data/translations.tsv'
+    [string]$EnglishTsv = ''
 )
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 Push-Location $root
 try {
+    New-Item -ItemType Directory -Path 'build', 'package/fonts', 'package/translations' -Force | Out-Null
     $manifest = Get-Content -LiteralPath 'package/manifest.json' -Raw | ConvertFrom-Json
     $versionDefine = '-DPZH_VERSION=' + $manifest.version_number
     $core = @(
         'src/charset.cpp', 'src/glyph_map.cpp', 'src/legacy_glyph_tokens.cpp',
-        'src/font_atlas.cpp', 'src/stb_truetype_impl.cpp', 'src/translation_table.cpp'
+        'src/font_atlas.cpp', 'src/runtime_helpers.cpp',
+        'src/stb_truetype_impl.cpp', 'src/translation_table.cpp'
     )
     $common = @('-std=c++20', '-Wall', '-Wextra', '-Werror', '-Isrc', '-Ithird_party/stb')
     $testNames = @(
         'charset_test', 'glyph_map_test', 'legacy_glyph_tokens_test',
-        'font_atlas_test', 'translation_table_test', 'game_text_model_test'
+        'font_atlas_test', 'translation_table_test', 'game_text_model_test',
+        'runtime_helpers_test'
     )
 
     foreach ($name in $testNames) {
@@ -41,7 +44,7 @@ try {
     $lintArgs = @('tools/tsv_lint.py', '--english', 'translations/translations_en_source.tsv',
                   '--baseline', 'translations/translations_en_source.tsv',
                   '--localized', 'translations/translations_zh_CN.tsv')
-    if (Test-Path -LiteralPath $EnglishTsv -PathType Leaf) {
+    if ($EnglishTsv -and (Test-Path -LiteralPath $EnglishTsv -PathType Leaf)) {
         $lintArgs = @('tools/tsv_lint.py', '--english', $EnglishTsv,
                       '--baseline', 'translations/translations_en_source.tsv',
                       '--localized', 'translations/translations_zh_CN.tsv')
@@ -56,6 +59,8 @@ try {
     Copy-Item -LiteralPath 'CHANGELOG.md' -Destination 'package/CHANGELOG.md' -Force
     pwsh -NoProfile -ExecutionPolicy Bypass -File 'package/primordialis-zh.ps1' status | Out-Null
     if ($LASTEXITCODE -ne 0) { throw 'Package resource check failed' }
+    pwsh -NoProfile -ExecutionPolicy Bypass -File 'tests/test_controller_script.ps1'
+    if ($LASTEXITCODE -ne 0) { throw 'Controller script test failed' }
 
     $archive = "build/PrimordialisZH-$($manifest.version_number).zip"
     Compress-Archive -Path 'package/*' -DestinationPath $archive -Force

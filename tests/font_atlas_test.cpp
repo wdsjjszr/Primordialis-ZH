@@ -52,6 +52,90 @@ int main() {
                "repacking must preserve glyph bitmap pixels");
         expect(bitmap[rows[0][1].y0 * width + rows[0][1].x0] == 128,
                "second glyph bitmap pixels were not copied");
+
+        std::vector<unsigned char> oversampled_bitmap(width * height);
+        std::vector<std::vector<stbtt_packedchar>> oversampled_rows(
+            1, std::vector<stbtt_packedchar>(1));
+        oversampled_rows[0][0] = stbtt_packedchar{1, 1, 4, 6, 1.0f, 2.0f,
+                                                  7.0f, 2.5f, 4.5f};
+        expect(zh::repack_atlas_for_fixed_game_uv(width, height, oversampled_bitmap,
+                                                   oversampled_rows, {2}),
+               "oversampled glyph atlas should repack");
+        const auto& oversampled_glyph = oversampled_rows[0][0];
+        expect(oversampled_glyph.x1 - oversampled_glyph.x0 ==
+                   (oversampled_glyph.xoff2 - oversampled_glyph.xoff) * 2.0f &&
+                   oversampled_glyph.y1 - oversampled_glyph.y0 ==
+                   (oversampled_glyph.yoff2 - oversampled_glyph.yoff) * 2.0f,
+               "UV size must match the quad at the oversampling scale");
+
+        // Property checks across multiple shelves and mixed 2x/1x oversampling.
+        constexpr int prop_width = 128;
+        constexpr int prop_height = 128;
+        std::vector<unsigned char> prop_bitmap(prop_width * prop_height, 0);
+        std::vector<std::vector<stbtt_packedchar>> prop_rows(2);
+        const std::vector<unsigned int> prop_oversampling{2, 1};
+        for (int i = 0; i < 12; ++i) {
+            const unsigned short w = static_cast<unsigned short>(5 + (i % 5));
+            const unsigned short h = static_cast<unsigned short>(7 + (i % 4));
+            const unsigned short src_x = static_cast<unsigned short>((i % 6) * 16 + 1);
+            const unsigned short src_y = static_cast<unsigned short>((i / 6) * 16 + 1);
+            prop_bitmap[src_y * prop_width + src_x] = static_cast<unsigned char>(20 + i);
+            prop_rows[0].push_back(stbtt_packedchar{
+                src_x, src_y, static_cast<unsigned short>(src_x + w), static_cast<unsigned short>(src_y + h),
+                0.0f, 0.0f, 10.0f, static_cast<float>(w) / 2.0f, static_cast<float>(h) / 2.0f});
+        }
+        for (int i = 0; i < 8; ++i) {
+            const unsigned short w = static_cast<unsigned short>(9 + (i % 4));
+            const unsigned short h = static_cast<unsigned short>(11 + (i % 3));
+            const unsigned short src_x = static_cast<unsigned short>((i % 4) * 24 + 2);
+            const unsigned short src_y = static_cast<unsigned short>(64 + (i / 4) * 24 + 2);
+            prop_bitmap[src_y * prop_width + src_x] = static_cast<unsigned char>(80 + i);
+            prop_rows[1].push_back(stbtt_packedchar{
+                src_x, src_y, static_cast<unsigned short>(src_x + w), static_cast<unsigned short>(src_y + h),
+                1.0f, -2.0f, 14.0f, 1.0f + static_cast<float>(w), -2.0f + static_cast<float>(h)});
+        }
+        expect(zh::repack_atlas_for_fixed_game_uv(prop_width, prop_height, prop_bitmap,
+                                                  prop_rows, prop_oversampling),
+               "multi-row mixed oversampling atlas should repack");
+
+        struct Box {
+            int x0, y0, x1, y1;
+        };
+        std::vector<Box> placed;
+        for (std::size_t row_idx = 0; row_idx < prop_rows.size(); ++row_idx) {
+            const auto os = static_cast<float>(prop_oversampling[row_idx]);
+            for (const auto& g : prop_rows[row_idx]) {
+                expect(g.x0 < g.x1 && g.y0 < g.y1 && g.x1 <= prop_width && g.y1 <= prop_height,
+                       "repacked glyph must lie strictly inside atlas bounds");
+                expect(((g.x0 | g.y0 | g.x1 | g.y1) & 1U) == 0U,
+                       "all repacked UV coordinates must be even");
+                expect((g.x1 - g.x0) == (g.xoff2 - g.xoff) * os &&
+                           (g.y1 - g.y0) == (g.yoff2 - g.yoff) * os,
+                       "quad extents must match UV extents at each row's oversampling factor");
+                placed.push_back({g.x0, g.y0, g.x1, g.y1});
+            }
+        }
+        for (std::size_t i = 0; i < placed.size(); ++i) {
+            for (std::size_t j = i + 1; j < placed.size(); ++j) {
+                const bool separated_x = (placed[i].x1 + 4 <= placed[j].x0) ||
+                                         (placed[j].x1 + 4 <= placed[i].x0);
+                const bool separated_y = (placed[i].y1 + 4 <= placed[j].y0) ||
+                                         (placed[j].y1 + 4 <= placed[i].y0);
+                expect(separated_x || separated_y,
+                       "repacked glyphs must not overlap and must keep at least 4 texels spacing");
+            }
+        }
+
+        // Overflow must fail cleanly without mutating the source atlas.
+        std::vector<unsigned char> tiny_bitmap(16 * 16, 42);
+        std::vector<std::vector<stbtt_packedchar>> tiny_rows(
+            1, std::vector<stbtt_packedchar>{stbtt_packedchar{0, 0, 14, 14, 0.0f, 0.0f, 14.0f, 14.0f, 14.0f}});
+        const auto original_tiny_rows = tiny_rows;
+        expect(!zh::repack_atlas_for_fixed_game_uv(16, 16, tiny_bitmap, tiny_rows, {1}),
+               "oversized glyph should fail to repack cleanly");
+        expect(tiny_bitmap[0] == 42 && tiny_rows[0][0].x1 == original_tiny_rows[0][0].x1,
+               "failed repack must leave source bitmap and glyph rows unchanged");
+
         std::cout << "Font atlas UV alignment checks passed\n";
         return 0;
     } catch (const std::exception& error) {

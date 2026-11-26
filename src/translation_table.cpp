@@ -58,14 +58,24 @@ void append_lines(std::istream& input, std::vector<std::string>& lines,
 
 }
 
-void merge_translation_tables(std::istream& english, std::istream& localized, std::ostream& merged) {
+void merge_translation_tables(std::istream& english,
+                              const std::vector<std::istream*>& overlays,
+                              std::ostream& merged) {
     std::vector<std::string> lines;
     std::unordered_map<std::string, std::size_t> positions;
     append_lines(english, lines, positions, false);
-    append_lines(localized, lines, positions, true);
+    for (std::istream* overlay : overlays) {
+        if (overlay != nullptr) {
+            append_lines(*overlay, lines, positions, true);
+        }
+    }
     for (const auto& line : lines) {
         merged << line << '\n';
     }
+}
+
+void merge_translation_tables(std::istream& english, std::istream& localized, std::ostream& merged) {
+    merge_translation_tables(english, std::vector<std::istream*>{&localized}, merged);
 }
 
 }
