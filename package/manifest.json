@@ -2,7 +2,7 @@
   "name": "PrimordialisZH",
   "description": "Simplified Chinese localization for Primordialis.",
   "version_number": "0.2.4",
-  "website_url": "",
+  "website_url": "https://github.com/wdsjjszr/Primordialis-ZH",
   "dependencies": [
     "u0068-Nucleus-1.0.5"
   ]

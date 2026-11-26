@@ -24,7 +24,6 @@ target_include_directories(zh_runtime SYSTEM PUBLIC third_party/stb)
 
 add_library(PrimordialisZH SHARED src/primordialis_zh.cpp)
 target_compile_features(PrimordialisZH PRIVATE cxx_std_20)
-target_include_directories(PrimordialisZH PRIVATE third_party/Plasmid)
 target_include_directories(PrimordialisZH SYSTEM PRIVATE third_party/stb)
 target_link_libraries(PrimordialisZH PRIVATE zh_runtime user32 opengl32)
 target_compile_definitions(PrimordialisZH PRIVATE PZH_VERSION=${PZH_VERSION})

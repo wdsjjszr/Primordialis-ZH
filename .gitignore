@@ -37,8 +37,9 @@ __pycache__/
 /package/fonts/
 /package/translations/
 
-# 可变字体源文件（仅重制静态字重时本地使用）
+# 可变字体源文件与本地原版英文对照表（不随公开仓库分发）
 /fonts/SourceHanSansSC-VF.ttf
+/translations/translations_en_source.tsv
 
 # 运行时生成文件与本地覆盖配置
 *.log

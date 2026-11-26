@@ -2,9 +2,7 @@
 #include <GL/gl.h>
 #include <string>
 
-#include "generated/data_types.h"
-
-#include "imstb_truetype.h"
+#include "game_abi.hpp"
 
 #include "charset.hpp"
 #include "font_atlas.hpp"
@@ -43,8 +41,8 @@ struct NucleusPrefix {
 };
 using InitFontsFn = void (*)(void*, char*, float*, int);
 using LoadTranslationsFn = void (*)(char*);
-using DrawTextFn = void (*)(char*, float, float, P::real_4*, P::real_2, P::font_info*, P::text_params*);
-using GetTextSizeFn = P::real_2 (*)(char*, P::font_info*, P::text_params*);
+using DrawTextFn = void (*)(char*, float, float, zh::abi::real_4*, zh::abi::real_2, zh::abi::font_info*, zh::abi::text_params*);
+using GetTextSizeFn = zh::abi::real_2 (*)(char*, zh::abi::font_info*, zh::abi::text_params*);
 using GetKeycodeNameFn = void (*)(int, char*, int);
 
 constexpr int atlas_width = 8192;
@@ -61,8 +59,8 @@ constexpr DWORD beta7_sse3_image_size = 0x00234000;
 
 struct RuntimeFont {
     float size = 0.0f;
-    P::stbtt_packedchar* game_char_data = nullptr;
-    std::array<P::stbtt_packedchar, zh::draw_table_prefix + zh::draw_table_slots> draw_table{};
+    stbtt_packedchar* game_char_data = nullptr;
+    std::array<stbtt_packedchar, zh::draw_table_prefix + zh::draw_table_slots> draw_table{};
     std::unique_ptr<zh::LegacyGlyphTokens> tokens;
 };
 
@@ -278,7 +276,7 @@ std::filesystem::path GamePathFromAnsi(const char* path) {
     return std::filesystem::path(wide);
 }
 
-std::size_t FindFontIndex(const P::font_info* font) {
+std::size_t FindFontIndex(const zh::abi::font_info* font) {
     if (font_bridge == nullptr || font == nullptr) {
         return 4;
     }
@@ -319,7 +317,7 @@ bool IsSupportedGameBuild() {
            (timestamp == beta7_sse3_timestamp && image_size == beta7_sse3_image_size);
 }
 
-bool PrepareLegacyCall(P::font_info* font, const char* text, P::font_info& call_font,
+bool PrepareLegacyCall(zh::abi::font_info* font, const char* text, zh::abi::font_info& call_font,
                        const char*& call_text) {
     if (text == nullptr || font == nullptr || font_bridge == nullptr) {
         return false;
@@ -341,7 +339,7 @@ bool PrepareLegacyCall(P::font_info* font, const char* text, P::font_info& call_
     return true;
 }
 
-void RunExperimentalTextSizeSelfTest(const P::font_info& base_font,
+void RunExperimentalTextSizeSelfTest(const zh::abi::font_info& base_font,
                                      const FontBridge& candidate_bridge) {
     if (original_get_text_size == nullptr) {
         throw std::runtime_error("experimental self-test requires original get_text_size");
@@ -368,13 +366,13 @@ void RunExperimentalTextSizeSelfTest(const P::font_info& base_font,
         return;
     }
 
-    P::font_info test_font = base_font;
-    test_font.char_data = const_cast<P::stbtt_packedchar*>(
+    zh::abi::font_info test_font = base_font;
+    test_font.char_data = const_cast<stbtt_packedchar*>(
         runtime_font.draw_table.data() + zh::draw_table_prefix);
-    P::text_params nowrap{};
+    zh::abi::text_params nowrap{};
     nowrap.scale = 1.0f;
     char ascii_text[2]{'A', '\0'};
-    const P::real_2 ascii_size = original_get_text_size(ascii_text, &test_font, &nowrap);
+    const zh::abi::real_2 ascii_size = original_get_text_size(ascii_text, &test_font, &nowrap);
     if (!std::isfinite(ascii_size.x) || ascii_size.x <= 0.0f) {
         throw std::runtime_error("experimental self-test: get_text_size returned invalid ASCII width");
     }
@@ -388,15 +386,15 @@ void RunExperimentalTextSizeSelfTest(const P::font_info& base_font,
     const float expected_width = ascii_size.x * (token_advance / ascii_advance);
     const float tolerance = std::max(0.002f, expected_width * 0.05f);
 
-    const P::real_2 nowrap_size = original_get_text_size(token_text, &test_font, &nowrap);
+    const zh::abi::real_2 nowrap_size = original_get_text_size(token_text, &test_font, &nowrap);
     if (!std::isfinite(nowrap_size.x) || std::abs(nowrap_size.x - expected_width) > tolerance) {
         throw std::runtime_error("experimental self-test: non-wrap get_text_size width mismatch");
     }
 
-    P::text_params wide_wrap{};
+    zh::abi::text_params wide_wrap{};
     wide_wrap.scale = 1.0f;
     wide_wrap.wrap_width = 100.0f;
-    const P::real_2 wrap_size = original_get_text_size(token_text, &test_font, &wide_wrap);
+    const zh::abi::real_2 wrap_size = original_get_text_size(token_text, &test_font, &wide_wrap);
     if (!std::isfinite(wrap_size.x) || std::abs(wrap_size.x - nowrap_size.x) > tolerance) {
         throw std::runtime_error("experimental self-test: wrap get_text_size width mismatch");
     }
@@ -404,10 +402,10 @@ void RunExperimentalTextSizeSelfTest(const P::font_info& base_font,
     char pair_text[6]{
         token_text[0], token_text[1], '\t', token_text[0], token_text[1], '\0',
     };
-    P::text_params tight_wrap{};
+    zh::abi::text_params tight_wrap{};
     tight_wrap.scale = 1.0f;
     tight_wrap.wrap_width = nowrap_size.x * 1.5f;
-    const P::real_2 wrapped_size = original_get_text_size(pair_text, &test_font, &tight_wrap);
+    const zh::abi::real_2 wrapped_size = original_get_text_size(pair_text, &test_font, &tight_wrap);
     if (!std::isfinite(wrapped_size.y) || wrapped_size.y <= nowrap_size.y * 1.2f) {
         throw std::runtime_error("experimental self-test: soft-break wrap height did not increase");
     }
@@ -454,10 +452,8 @@ void InitializeFontBridge(void* fonts, char* font_data, float* sizes, int count)
     const std::vector<unsigned char> font_bytes{
         std::istreambuf_iterator<char>(font_file), std::istreambuf_iterator<char>()};
     static_assert(sizeof(int) == sizeof(char32_t));
-    static_assert(sizeof(P::stbtt_packedchar) == sizeof(stbtt_packedchar));
-    static_assert(std::is_trivially_copyable_v<P::stbtt_packedchar> &&
-                  std::is_trivially_copyable_v<stbtt_packedchar>);
-    static_assert(sizeof(P::font_info) == 184);
+    static_assert(std::is_trivially_copyable_v<stbtt_packedchar>);
+    static_assert(sizeof(zh::abi::font_info) == 184);
 
     std::vector<int> packed_codepoints;
     packed_codepoints.reserve(next_bridge->glyph_map.size());
@@ -510,8 +506,8 @@ void InitializeFontBridge(void* fonts, char* font_data, float* sizes, int count)
         throw std::runtime_error("glyphs do not fit the UV-aligned shared game atlas");
     }
 
-    auto* game_fonts = static_cast<P::font_info*>(fonts);
-    std::array<std::array<P::stbtt_packedchar, zh::game_char_table_slots>, 4> game_char_tables{};
+    auto* game_fonts = static_cast<zh::abi::font_info*>(fonts);
+    std::array<std::array<stbtt_packedchar, zh::game_char_table_slots>, 4> game_char_tables{};
     for (std::size_t font_index = 0; font_index < 4; ++font_index) {
         auto& game_font = game_fonts[font_index];
         if (game_font.char_data == nullptr || game_font.texture == 0) {
@@ -753,14 +749,14 @@ void OnLoadTranslations(char* path) {
     WriteLog("\r\n");
 }
 
-void OnDrawText(char* text, float x, float y, P::real_4* color, P::real_2 size,
-                P::font_info* font, P::text_params* params) {
+void OnDrawText(char* text, float x, float y, zh::abi::real_4* color, zh::abi::real_2 size,
+                zh::abi::font_info* font, zh::abi::text_params* params) {
     if (InterlockedCompareExchange(&hooks_ready, 0, 0) == 0) {
         original_draw_text(text, x, y, color, size, font, params);
         return;
     }
     SharedBridgeLock bridge_lock(&font_bridge_lock);
-    P::font_info call_font{};
+    zh::abi::font_info call_font{};
     const char* call_text = text;
     bool prepared = false;
     try {
@@ -782,12 +778,12 @@ void OnDrawText(char* text, float x, float y, P::real_4* color, P::real_2 size,
     }
 }
 
-P::real_2 OnGetTextSize(char* text, P::font_info* font, P::text_params* params) {
+zh::abi::real_2 OnGetTextSize(char* text, zh::abi::font_info* font, zh::abi::text_params* params) {
     if (InterlockedCompareExchange(&hooks_ready, 0, 0) == 0) {
         return original_get_text_size(text, font, params);
     }
     SharedBridgeLock bridge_lock(&font_bridge_lock);
-    P::font_info call_font{};
+    zh::abi::font_info call_font{};
     const char* call_text = text;
     bool prepared = false;
     try {

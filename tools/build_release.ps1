@@ -32,7 +32,7 @@ try {
     }
 
     & $Compiler @common $versionDefine -O2 -DNDEBUG -s -static -static-libgcc -static-libstdc++ -shared `
-        -Ithird_party/Plasmid src/primordialis_zh.cpp @core `
+        src/primordialis_zh.cpp @core `
         -o build/PrimordialisZH.dll -luser32 -lopengl32
     if ($LASTEXITCODE -ne 0) { throw 'Release DLL build failed' }
 
@@ -41,13 +41,10 @@ try {
     & build/font_probe.exe fonts/SourceHanSansSC-Semibold.ttf 24 30 60 120 -- translations/translations_zh_CN.tsv
     if ($LASTEXITCODE -ne 0) { throw 'Font probe failed' }
 
-    $lintArgs = @('tools/tsv_lint.py', '--english', 'translations/translations_en_source.tsv',
-                  '--baseline', 'translations/translations_en_source.tsv',
+    $lintArgs = @('tools/tsv_lint.py', '--baseline', 'translations/en_baseline_meta.tsv',
                   '--localized', 'translations/translations_zh_CN.tsv')
     if ($EnglishTsv -and (Test-Path -LiteralPath $EnglishTsv -PathType Leaf)) {
-        $lintArgs = @('tools/tsv_lint.py', '--english', $EnglishTsv,
-                      '--baseline', 'translations/translations_en_source.tsv',
-                      '--localized', 'translations/translations_zh_CN.tsv')
+        $lintArgs += @('--english', $EnglishTsv)
     }
     & $Python -X utf8 @lintArgs
     if ($LASTEXITCODE -ne 0) { throw 'Translation lint failed' }

@@ -78,7 +78,7 @@ pwsh -ExecutionPolicy Bypass -File .\primordialis-zh.ps1 status   # 查看状态
 
 ## 构建与开发
 
-环境要求：支持 C++20 的 MinGW-w64 `g++`、CMake 3.20+（可选）、Python 3。头文件依赖 `Plasmid` 与 `stb_truetype` 已内置于 `third_party/`，仅链接系统库 `user32` 与 `opengl32`。字体桥接原理见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
+环境要求：支持 C++20 的 MinGW-w64 `g++`、CMake 3.20+（可选）、Python 3。单头文件依赖 `stb_truetype` 已内置于 `third_party/stb/`，游戏二进制交互结构定义于 `src/game_abi.hpp`，仅链接系统库 `user32` 与 `opengl32`。字体桥接原理见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
 
 ### 一键构建与打包发布
 
@@ -108,6 +108,9 @@ ctest --test-dir build --output-on-failure
 # 游戏更新后核对新版 AVX/SSE3 二进制符号与反汇编假设
 python -X utf8 tools\verify_game_build.py --game-dir "<Primordialis 游戏目录>"
 
+# 游戏更新后用新版英文表刷新译文校验基线（仅记录键名、行哈希与占位符，不含英文原文）
+python -X utf8 tools\tsv_lint.py --english "<Primordialis 游戏目录>\data\translations.tsv" --write-baseline translations\en_baseline_meta.tsv
+
 # 如需从官方可变字体（需自行放入 fonts\SourceHanSansSC-VF.ttf）重新生成静态 Semibold 字体并按 OFL-1.1 重命名
 uvx --from fonttools fonttools varLib.instancer fonts\SourceHanSansSC-VF.ttf wght=600 --static --output fonts\SourceHanSansSC-Semibold.ttf
 uv run --with fonttools python tools\rename_static_font.py fonts\SourceHanSansSC-Semibold.ttf
@@ -115,10 +118,16 @@ uv run --with fonttools python tools\rename_static_font.py fonts\SourceHanSansSC
 
 ## 目录结构
 
-- `src/`：UTF-8 解码、字符集收集、字形槽位与双字节 Token 映射、图集重排及运行时 Hook 实现
-- `package/`：发行包模板元数据（`manifest.json`、`icon.png`、说明文档）与启停控制脚本
-- `translations/`：标准版中文译文（`translations_zh_CN.tsv`）与 beta.7 英文源表基线（`translations_en_source.tsv`，不随包分发）
+- `src/`：UTF-8 解码、字符集收集、字形槽位与双字节 Token 映射、图集重排、ABI 结构及运行时 Hook 实现
+- `package/`：发行包模板元数据（`manifest.json`、`icon.png`、[说明文档](package/README.md)）与启停控制脚本
+- `translations/`：中文译文表（`translations_zh_CN.tsv`）与英文键名/占位符哈希基线（`en_baseline_meta.tsv`）
 - `fonts/`：运行时静态字体（`SourceHanSansSC-Semibold.ttf`）及 SIL OFL 1.1 许可证
 - `tools/`：Release 打包、译文 Lint、字体重命名、字符集/图集预检与游戏版本核对脚本
 - `tests/`：字符集、字形映射、双字节绘制/测宽模型、图集对齐与启停脚本测试
 - `docs/`：字体桥接架构文档（[ARCHITECTURE.md](docs/ARCHITECTURE.md)）
+
+## 致谢与第三方声明
+
+- 模组运行时基于社区加载器 [Nucleus](https://github.com/u0068/PrimordialisSDK)（`u0068-Nucleus`）加载与注册符号 Hook。
+- `third_party/stb/imstb_truetype.h`：基于 `stb_truetype`（Public Domain / MIT）。
+- `fonts/SourceHanSansSC-Semibold.ttf`：派生自思源黑体 Source Han Sans SC（遵循 [SIL Open Font License 1.1](fonts/LICENSE-SourceHanSans.txt)，修改版字体族名已重命名为 `Primordialis Sans`）。
