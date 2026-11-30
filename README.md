@@ -47,12 +47,19 @@
 
 ```bat
 @echo off
+setlocal
 cd /d "%~dp0"
-start "" "primordialis.exe" --customdll "mods\u0068-Nucleus\Nucleus.dll"
+set "SteamAppId=3011360"
+set "SteamGameId=3011360"
+if exist "primordialis_version_selector.exe" (
+    start "" "primordialis_version_selector.exe" --customdll "mods\u0068-Nucleus\Nucleus.dll" %*
+) else (
+    start "" "primordialis.exe" --customdll "mods\u0068-Nucleus\Nucleus.dll" %*
+)
 ```
 
-- 不支持 AVX 指令集的 CPU 请将 `primordialis.exe` 改为 `primordialis_sse3.exe`。
-- 独立或离线游戏副本可在命令行末尾追加 `--steamless`。
+- `SteamAppId=3011360` 用于向 `steam_api64.dll` 声明当前游戏 AppID，避免触发 Steam 自定义参数确认弹窗与首个终端进程残留，同时完整保留创意工坊等 Steam 功能（未启动 Steam 时会自动降级为离线模式）。
+- `primordialis_version_selector.exe` 会根据 CPU 自动选择 AVX 或 SSE3 构建并同步 `primordialis.exe`；若使用不含该选择器的独立副本，不支持 AVX 的 CPU 请将回退分支中的 `primordialis.exe` 改为 `primordialis_sse3.exe`（亦可按需追加 `--steamless`）。
 
 ## 管理与可选配置
 

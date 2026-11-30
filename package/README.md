@@ -31,11 +31,18 @@
      ```text
      --customdll mods\u0068-Nucleus\Nucleus.dll
      ```
-   - **本地 `.bat` 启动**：在游戏根目录新建 `.bat` 脚本并运行（不支持 AVX 的 CPU 请将 `primordialis.exe` 改为 `primordialis_sse3.exe`；离线副本可追加 `--steamless`）：
+   - **本地 `.bat` 启动**：在游戏根目录新建 `.bat` 脚本并运行（自动适配 AVX / SSE3 并保留 Steam 创意工坊支持；未运行 Steam 时会自动降级为离线模式，亦可追加 `--steamless`）：
      ```bat
      @echo off
+     setlocal
      cd /d "%~dp0"
-     start "" "primordialis.exe" --customdll "mods\u0068-Nucleus\Nucleus.dll"
+     set "SteamAppId=3011360"
+     set "SteamGameId=3011360"
+     if exist "primordialis_version_selector.exe" (
+         start "" "primordialis_version_selector.exe" --customdll "mods\u0068-Nucleus\Nucleus.dll" %*
+     ) else (
+         start "" "primordialis.exe" --customdll "mods\u0068-Nucleus\Nucleus.dll" %*
+     )
      ```
 
 ## 可选设置与排查
